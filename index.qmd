@@ -413,12 +413,16 @@ Twelve of the 14 second-round models were also run with speculative decoding, us
 
 | Draft type | Tokens drafted per step | Acceptance length τ used |
 |---|---:|---|
-| Built-in MTP layers | 3 | 2.5 to 3.25 |
-| Trained drafter model | 3 | 2.0 to 2.75 |
-| Trained drafter model | 7 | 2.25 to 3.5 |
+| Built-in MTP layers | 3 | 2.5 to 3.25[^tau-mtp] |
+| Trained drafter model | 3 | 2.0 to 2.75[^tau-d3] |
+| Trained drafter model | 7 | 2.25 to 3.5[^tau-d7] |
 : Acceptance lengths used for speculative decoding proxy curves, set from published measurements on comparable models and settings. {#tbl-tau tbl-colwidths="[40,25,35]"}
 
-<!-- TODO (Nidhal): add bibliography entries for the acceptance-length sources (SPEED-Bench Table 1, TensorRT-LLM MTP blog, GLM-5 report Table 2, Ling and Ring 2.6 report, MiMo-V2-Flash report, LMSYS SGLang MTP blog, Aurora-Spec, Meta speculative decoding at scale, Red Hat EAGLE-3 card) and cite them in the caption above. -->
+[^tau-mtp]: [SPEED-Bench](https://arxiv.org/html/2604.09557), Table 1; [TensorRT-LLM, DeepSeek-R1 on B200](https://nvidia.github.io/TensorRT-LLM/blogs/tech_blog/blog01_Pushing_Latency_Boundaries_Optimizing_DeepSeek-R1_Performance_on_NVIDIA_B200_GPUs.html); [GLM-5 report](https://arxiv.org/html/2602.15763v2), Table 2; [Ling and Ring 2.6 report](https://arxiv.org/html/2606.15079v1); [SGLang PR 52593](https://github.com/sgl-project/sglang/pull/52593); [MiMo-V2-Flash report](https://arxiv.org/html/2601.02780v1); [LMSYS, SGLang MTP](https://www.lmsys.org/blog/2025-07-17-mtp).
+
+[^tau-d3]: [SPEED-Bench](https://arxiv.org/html/2604.09557), Table 1; [Aurora-Spec MiniMax-M2.1](https://huggingface.co/togethercomputer/Aurora-Spec-Minimax-M2.1); [Meta, speculative decoding at scale](https://arxiv.org/html/2508.08192), Table 1; [vllm-ascend issue 19463](https://github.com/vllm-project/vllm-ascend/issues/19463).
+
+[^tau-d7]: [Meta, speculative decoding at scale](https://arxiv.org/html/2508.08192), Table 1; [Red Hat Llama-3.1-8B EAGLE-3 speculator](https://huggingface.co/RedHatAI/Llama-3.1-8B-Instruct-speculator.eagle3); tree drafts in the [EAGLE-3 paper](https://arxiv.org/html/2503.01840v3) are excluded.
 
 The ranges come from published acceptance lengths for comparable models and draft settings, and exclude results on the easiest benchmarks and on tree-structured drafts, which report higher values than general traffic would produce. To check the forced-zero approach, the same setup (a Mistral Large 4 proxy with a 3-token drafter on two B200 GPUs) was run once with acceptance forced to zero and once with real acceptance. At batch sizes of 16 and 64, the predicted throughput matched the measured throughput within 0.4%; at an acceptance length of about 2.8, throughput was predicted within −1.1% to +0.5%, within run-to-run noise. Speculative decoding is used for output tokens only, never for prefill.
 
@@ -444,7 +448,6 @@ While it is possible to measure the energy consumption of open models across a v
 Closed-model speed, accuracy and capability data now runs to 29 November 2026, and 21 closed models released since the previous version are covered, 5 of them Gemini models. The size-estimation pool grows from 40 to 51 open models. On its own, the new data raises output-token energy by 8% on the 21 closed models from 2026 covered by both versions. See Annex B for the full list of models.
 :::
 
-<!-- PENDING (threshold change): 32 GPU-served and 44 in total assume Claude Fable 5.1 and GPT-6.2 Astra are estimated; the 12-month window counts are confirmed. -->
 CLEER-Text-1226 estimates 44 closed models: 32 GPU-served models and 12 Gemini models. Closed models are re-estimated at each release for 12 months after their launch, counted by release month, so this version re-estimates models launched from December 2025 onward. In that first year, new open models arrive close to a model's size and capability and its own speed record builds up, so its estimate can still improve; after it, values are kept stable for the users who report with them. The 28 closed models launched before December 2025 keep their CLEER-Text-0926 values. They are not re-estimated with the CLEER-Text-1226 method because several of its inputs, such as speeds on the long workload only and recent capability scores, are not available for older models. Annex B lists every model and its status.
 
 For each closed model in scope, we estimate their active parameter count by using a nearest neighbor regression, weighting the five nearest neighbors by distance based on features that are actually observable for closed models, such as benchmark performance, price for input and output tokens, context window, etc. While using the top 5 correlated variables yields higher cross-validation accuracy than using a single metric, that cross-validation is biased for a specific reason: pricing is a valid proxy for open models but breaks down for closed models, which tend to carry wider or narrower profit margins than open ones. In fact, these margins can reflect subsidization, strategic pricing, or platform lock-in rather than the actual cost of compute. 
@@ -571,10 +574,10 @@ A small number of proprietary models, such as Claude Fable, have an Omniscience 
 The output of this step is a range of the five nearest donors, those donors with their individual weights, and a standardized distance score showing how far the model sits from its neighbors compared to how far a typical donor sits from its own peers. This donor score is what separates a robust match from a best guess picked from far away, which tends to happen for models whose real architecture falls outside the donor pool. These scores are what we use for the next step, which takes the nearest open neighbors that we found for each closed model and uses them to estimate the energy draw of each model.
 
 ::: {.change #C1226-35 type="method" from="0926"}
-A closed model with a confidence score of zero is no longer estimated, and estimates with a confidence score below 0.30 are published with a Low confidence label. In this version, one model is evaluated but not estimated (Claude Fable 5.2), and four are labeled Low confidence. No model covered by both versions is affected.
+A closed model with a confidence score below 0.05 is no longer estimated, and estimates with a confidence score below 0.30 are published with a Low confidence label. In this version, one model is evaluated but not estimated (Claude Fable 5.2), and four are labeled Low confidence. No model covered by both versions is affected.
 :::
 
-A confidence score of zero means that no open model in the pool is close enough to the closed model in size and accuracy to receive any weight, so CLEER does not publish an estimate. In this version, that is the case for Claude Fable 5.2, which was evaluated but is not included; it is reassessed at each release as the proxy pool grows. Estimates with a confidence score below 0.30 are published with a Low confidence label, here and on the CLEER Dashboard, which groups confidence as strong (above 0.85), good (0.55 to 0.85), weaker (0.30 to 0.55) and low (below 0.30).
+Below a confidence score of 0.05, the nearest open models are too far from the closed model in size and accuracy to support an estimate, so CLEER does not publish one. In this version, that is the case for Claude Fable 5.2 (confidence 0.000), which was evaluated but is not included: its estimate would rest on a frontier adjustment (§6.3) far larger than any the held-out tests cover. It is reassessed at each release as the proxy pool grows. Estimates with a confidence score below 0.30 are published with a Low confidence label, here and on the CLEER Dashboard, which groups confidence as strong (above 0.85), good (0.55 to 0.85), weaker (0.30 to 0.55) and low (below 0.30).
 
 # 6. Projecting: From Latency to Power {#projecting-from-latency-to-power}
 
@@ -622,7 +625,7 @@ Projection assumes that a closed model's energy per token at a given speed resem
 
 CLEER-Text-1226 multiplies output-token energy by a frontier adjustment, $F = r^{\,2 + (L - L_0)/10}$. The base $r$ is the ratio of the closed model's AA-Omniscience accuracy to the weighted accuracy of its proxies, and the exponent of 2 comes from fits of accuracy to size and of size to energy on the measured open models. Accuracy alone cannot separate two models of equal accuracy when one is clearly more capable, so the exponent also rises with the model's lead $L$ over its proxies on the Artificial Analysis Intelligence Index, where $L_0$ is the lead expected at equal accuracy, fitted across the closed models. The slope of 1/10 was set by holding out the most accurate open models and estimating them from the rest. AA periodically recalibrates the Intelligence Index, so scores from earlier calibrations are first mapped onto the current one, using the models scored under both. A model with the same accuracy and capability as its proxies has an adjustment of 1. The adjustment applies to output tokens only: the same held-out test on input tokens showed that the adjustment is not needed there.
 
-For most closed models the adjustment is small: <!-- PENDING (threshold change): recount with Claude Fable 5.1 and GPT-6.2 Astra included. -->for 14 of the 30 GPU-served models estimated in this version it lies between 0.97 and 1.03. It exceeds 1.5 for five models, all released from June 2026 onward, and reaches 2.9 for the model furthest beyond the pool. These are also the models with the lowest confidence scores, and they are labeled Low confidence (§5.2). As the pool adds larger open models, the adjustment shrinks for the closed models those open models bracket.
+For most closed models the adjustment is small: for 14 of the 32 GPU-served models estimated in this version it lies between 0.97 and 1.03. It exceeds 1.5 for seven models, all released from June 2026 onward, and reaches 3.8 for the model furthest beyond the pool. These are also the models with the lowest confidence scores, and they are labeled Low confidence (§5.2). As the pool adds larger open models, the adjustment shrinks for the closed models those open models bracket.
 
 ```{=typst}
 #pagebreak()
@@ -645,10 +648,9 @@ For input, the energy per token comes from the proxies' prefill runs (§4.4): $E
 Cache reads are assigned 10% of the energy of an uncached input token (50% for GPT-4o), the ratio providers apply to cached-input pricing. Cache writes are counted as uncached input, since writing to the cache processes the token in full.
 
 ::: {.figure-frame}
-![Output, input, and cached-input energy per token (log scale) for Kimi K3 (measured, EP8/B300/batch=384) versus Gemini 3.7 Flash and Claude Sonnet 4.5 (estimated), with 1.96 standard deviations shown where available and cached input applying a 10% price ratio (CLEER-Text-0926 values).](<assets/figure 11.svg>){#fig-energy-per-token width=100%}
+![Output, input, and cached-input energy per token (log scale) for Kimi K3 (measured on B300: EP8 at batch 384 for output, EP4 at batch 256 for input) and for Gemini 3.7 Flash and Claude Sonnet 5.5 (CLEER-Text-1226 estimates). Bars show the estimate (expected value) and error bars the 95% range; cached input uses a 10% price ratio for all three.](<assets/figure 11.svg>){#fig-energy-per-token width=100%}
 :::
 
-<!-- TODO (team): regenerate Figure 11 with CLEER-Text-1226 values (estimate and range) for models current in 1226. -->
 
 ## 7.2. Combining Percentiles and Proxies {#combining-percentiles-and-proxies}
 

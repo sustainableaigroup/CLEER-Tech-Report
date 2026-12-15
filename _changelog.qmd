@@ -2,7 +2,6 @@
 Annex B is the authoritative change record for this report (see VERSIONING.md).
 Change IDs: CMMYY-NN. Types: Method, Data, Clarification, Editorial.
 Method and Data changes also get a ::: {.change} block where they occur in the text.
-PENDING: closed-model counts in B.4 and the C1226-35 row assume the 0.0 threshold, not yet applied in the pipeline; recount after that rerun.
 IDs C1226-01 to C1226-35 match the pipeline changelog (CLEER-Text-Pipeline, CLEER-Text-1226/CHANGELOG.md).
 C1226-24 was withdrawn before release; C1226-22 (cache read/write clarification) is internal and not listed. C1226-37 onward are report-only changes.
 Effects: geometric mean of new ÷ previous per-token energy on the 21 closed models in both versions,
@@ -38,7 +37,7 @@ Effects are measured as the geometric mean of the ratio of new to previous per-t
 | C1226-28 to C1226-30 | §7.3 | Method | Leave-one-out validation | Proxy noise pooled as variances; disagreement between proxies added to output and input ranges | Estimates unchanged; ranges wider |
 | C1226-31, C1226-32 | §6.3 | Method | Leave-one-out validation | Frontier adjustment on output energy, from AA-Omniscience accuracy and Intelligence Index lead over the proxies | Output ×1.09; ×1.42 on the 4 models above the pool |
 | C1226-33, C1226-34 | §7.3 | Method | Leave-one-out validation; internal review | Multiplicative (lognormal) uncertainty; the estimate is the expected value; range of one geometric standard deviation | Central values unchanged; estimate ×1.12 output and ×1.11 input relative to the central value |
-| C1226-35 | §5.2 | Method | Leave-one-out validation | Closed models with confidence of zero are not estimated; Low confidence label below 0.30 | None on the models in both versions; 1 newer model not estimated, 4 labeled Low confidence |
+| C1226-35 | §5.2 | Method | Leave-one-out validation | Closed models with confidence below 0.05 are not estimated; Low confidence label below 0.30 | None on the models in both versions; 1 newer model not estimated, 4 labeled Low confidence |
 | C1226-36 | §5.1 | Method | Internal review | Closed models are re-estimated for 12 months after launch, counted by release month; older models keep their last published values | GPT-5.2 and Gemini 3 Flash (December 2025) re-estimated; other models' output energy changes by at most 2%, through the frontier adjustment |
 | C1226-37 | §4.1, §5.2, §7.3, §8, figure captions | Editorial | Internal review | CLEER-Text-0926 reported clustering accuracy of about 85%, a figure from an earlier draft; the CLEER-Text-0926 value was 92% (11 of 12), and is 92% on 24 donors in this version. First-round model count stated as 21 configurations. Ranges for requests built from per-token bounds stated. Sample donor table, link to the Closed AI Emissions Calculation and figure captions updated | None |
 : Changes in CLEER-Text-1226. {#tbl-changes-1226 tbl-colwidths="[11,11,9,17,30,22]"}

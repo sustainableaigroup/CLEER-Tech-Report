@@ -1,4 +1,5 @@
 model,kind,developer,status,confidence_0926,confidence_1226,proxy_changes,chat_request_change,agentic_request_change,reason
+Claude Fable 5.1,closed,Anthropic,new,,low,,,,Released since CLEER-Text-0926; Low confidence label (C1226-35)
 Claude Haiku 5.5,closed,Anthropic,new,,good,,,,Released since CLEER-Text-0926
 Claude Opus 5.5,closed,Anthropic,new,,low,,,,Released since CLEER-Text-0926; Low confidence label (C1226-35)
 Claude Sonnet 5.5,closed,Anthropic,new,,good,,,,Released since CLEER-Text-0926
@@ -7,6 +8,7 @@ GPT-6 Luna,closed,OpenAI,new,,weaker,,,,Released since CLEER-Text-0926
 GPT-6 Sol,closed,OpenAI,new,,good,,,,Released since CLEER-Text-0926
 GPT-6.1 Sol,closed,OpenAI,new,,weaker,,,,Released since CLEER-Text-0926
 GPT-6.1 Terra,closed,OpenAI,new,,strong,,,,Released since CLEER-Text-0926
+GPT-6.2 Astra,closed,OpenAI,new,,low,,,,Released since CLEER-Text-0926; Low confidence label (C1226-35)
 GPT-6.2 Sol,closed,OpenAI,new,,weaker,,,,Released since CLEER-Text-0926
 Gemini 3.8 Flash,closed,Google,new,,n/a (TPU simulation),,,,Released since CLEER-Text-0926; TPU simulation (Annex A)
 Gemini 4 Argon,closed,Google,new,,n/a (TPU simulation),,,,Released since CLEER-Text-0926; TPU simulation (Annex A)
@@ -18,9 +20,7 @@ Grok 4.6,closed,SpaceXAI,new,,good,,,,Released since CLEER-Text-0926
 Grok 4.7,closed,SpaceXAI,new,,good,,,,Released since CLEER-Text-0926
 Solar Mini 4,closed,Upstage,new,,strong,,,,Released since CLEER-Text-0926
 Solar Pro 4,closed,Upstage,new,,strong,,,,Released since CLEER-Text-0926
-Claude Fable 5.1,closed,Anthropic,not estimated,,below threshold,,,,Evaluated; proxy confidence below the threshold (C1226-35)
 Claude Fable 5.2,closed,Anthropic,not estimated,,below threshold,,,,Evaluated; proxy confidence below the threshold (C1226-35)
-GPT-6.2 Astra,closed,OpenAI,not estimated,,below threshold,,,,Evaluated; proxy confidence below the threshold (C1226-35)
 Claude Fable 5,closed,Anthropic,re-characterized,low,low,"added: Kimi K3.1 Pro, Muse Spark Open; removed: DeepSeek V3 0324, MiMo-V2.5-Pro","up, over 50%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21); frontier adjustment (C1226-31); Low confidence label (C1226-35)
 Claude Opus 4.6,closed,Anthropic,re-characterized,good,strong,"added: Kimi K3.1 Pro, Muse Spark Open; removed: DeepSeek V3 0324, MiMo-V2.5-Pro","up, over 50%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21)
 Claude Opus 4.7,closed,Anthropic,re-characterized,good,strong,"added: Kimi K3.1 Pro, Muse Spark Open; removed: DeepSeek V3 0324, MiMo-V2.5-Pro","up, over 50%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21)
