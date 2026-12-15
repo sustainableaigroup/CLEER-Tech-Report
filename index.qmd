@@ -671,7 +671,11 @@ CLEER-Text-1226 builds the uncertainty from both sources, following the law of t
 - **the estimate**, the expected value (mean) of that distribution. This is the value to use in calculations, since expected values add up correctly across tokens, requests and models;
 - **the range**, from the median divided by $f$ to the median multiplied by $f$, which contains the true value about 68% of the time (one geometric standard deviation). The 95% range runs from the median divided by $f^{1.96}$ to the median multiplied by $f^{1.96}$.
 
-For the GPU-served closed models estimated in this version, the median spread factor is 1.8 for output tokens and 1.6 for input tokens. The 28 models retained from CLEER-Text-0926 keep their mean and standard deviation. The range for a request or a workload is built by adding the per-token bounds for each token type, since all token types of a model share the same uncertainty about its size, hardware and proxies.
+For the GPU-served closed models estimated in this version, the median spread factor is 1.8 for output tokens and 1.6 for input tokens.
+
+The difference from an ordinary standard deviation matters once ranges are this wide. An additive standard deviation describes a range of equal width on either side of the central value, such as 10 ± 6, which can reach below zero when the spread is large and understates how far the true value may lie above the estimate. A geometric standard deviation describes a range of equal ratio on either side of the median, such as 10 divided or multiplied by 1.8 (5.6 to 18), which stays positive and reflects that an estimate is as likely to be half the true value as twice it. A spread factor of 1.8 therefore means that the one-sigma range runs from the median divided by 1.8 to the median multiplied by 1.8.
+
+The 28 models retained from CLEER-Text-0926 keep their published mean and additive standard deviation. Their one-sigma range is the mean minus to plus one standard deviation, and their 95% range the mean minus to plus 1.96 standard deviations. Both kinds of row therefore give an estimate, a one-sigma range and a 95% range, and can be used the same way in calculations. The range for a request or a workload is built by adding the per-token bounds for each token type, since all token types of a model share the same uncertainty about its size, hardware and proxies.
 
 ## 7.4. Validation {#validation}
 
