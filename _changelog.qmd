@@ -2,9 +2,9 @@
 Annex B is the authoritative change record for this report (see VERSIONING.md).
 Change IDs: CMMYY-NN. Types: Method, Data, Clarification, Editorial.
 Method and Data changes also get a ::: {.change} block where they occur in the text.
-PENDING: effect figures and counts in this annex are regenerated from Nidhal's rerun (0.0 threshold, 12-month window).
+PENDING: closed-model counts in B.4 and the C1226-35 row assume the 0.0 threshold, not yet applied in the pipeline; recount after that rerun.
 IDs C1226-01 to C1226-35 match the pipeline changelog (CLEER-Text-Pipeline, CLEER-Text-1226/CHANGELOG.md).
-C1226-24 was withdrawn before release; C1226-22 (cache read/write clarification) and C1226-36 (context and hardware rule text) are internal and not listed. C1226-37 onward are report-only changes.
+C1226-24 was withdrawn before release; C1226-22 (cache read/write clarification) is internal and not listed. C1226-37 onward are report-only changes.
 Effects: geometric mean of new ÷ previous per-token energy on the 21 closed models in both versions,
 applied in table order, plus the reference workload in B.3. No per-token values in this file.
 -->
@@ -23,7 +23,7 @@ Each version of this report describes one release of CLEER per-token accelerator
 
 Method changes: input energy from measured prefill (C1226-21); speculative decoding proxy curves (C1226-09); proxy disagreement in the uncertainty range (C1226-29); multiplicative uncertainty, with the expected value as the estimate (C1226-33); a frontier adjustment for models more capable than their proxies (C1226-31); a minimum confidence threshold (C1226-35); and changes with smaller effects to the testing protocol, speed targets and Gemini inputs.
 
-Effects are measured on the 21 closed models covered by both versions, as the geometric mean of the ratio of new to previous per-token energy. Changes are applied in the order of the table, so each effect is measured on top of the changes above it. Input-token effects of the changes before C1226-21 are reported with C1226-21, since that change replaces the earlier input calculation. Gaps in the numbering are internal changes, such as code corrections and clarifications of existing rules, that do not change any published value.
+Effects are measured as the geometric mean of the ratio of new to previous per-token energy, on the 21 closed models launched in 2026 and covered by both versions. Changes are applied in the order of the table, so each effect is measured on top of the changes above it. C1226-36 adds two models launched in December 2025, which brings the models covered by both versions to 23. Input-token effects of the changes before C1226-21 are reported with C1226-21, since that change replaces the earlier input calculation. Gaps in the numbering are internal changes, such as code corrections and clarifications of existing rules, that do not change any published value.
 
 | ID | Section | Type | Trigger | Change | Effect on results |
 |---|---|---|---|---|---|
@@ -39,22 +39,22 @@ Effects are measured on the 21 closed models covered by both versions, as the ge
 | C1226-31, C1226-32 | §6.3 | Method | Leave-one-out validation | Frontier adjustment on output energy, from AA-Omniscience accuracy and Intelligence Index lead over the proxies | Output ×1.09; ×1.42 on the 4 models above the pool |
 | C1226-33, C1226-34 | §7.3 | Method | Leave-one-out validation; internal review | Multiplicative (lognormal) uncertainty; the estimate is the expected value; range of one geometric standard deviation | Central values unchanged; estimate ×1.12 output and ×1.11 input relative to the central value |
 | C1226-35 | §5.2 | Method | Leave-one-out validation | Closed models with confidence of zero are not estimated; Low confidence label below 0.30 | None on the models in both versions; 1 newer model not estimated, 4 labeled Low confidence |
-| C1226-37 | §5.1, §7.3 | Clarification | Internal | Closed models are re-estimated for 12 months after launch; older models keep their last published values; ranges for requests built from per-token bounds | GPT-5.2 and Gemini 3 Flash (December 2025) re-estimated |
-| C1226-38 | §4.1, §5.2, §8, figure captions | Editorial | Internal review | CLEER-Text-0926 reported clustering accuracy of about 85%, a figure from an earlier draft; the CLEER-Text-0926 value was 92% (11 of 12), and is 92% on 24 donors in this version. First-round model count stated as 21 configurations. Sample donor table, link to the Closed AI Emissions Calculation and figure captions updated | None |
+| C1226-36 | §5.1 | Method | Internal review | Closed models are re-estimated for 12 months after launch, counted by release month; older models keep their last published values | GPT-5.2 and Gemini 3 Flash (December 2025) re-estimated; other models' output energy changes by at most 2%, through the frontier adjustment |
+| C1226-37 | §4.1, §5.2, §7.3, §8, figure captions | Editorial | Internal review | CLEER-Text-0926 reported clustering accuracy of about 85%, a figure from an earlier draft; the CLEER-Text-0926 value was 92% (11 of 12), and is 92% on 24 donors in this version. First-round model count stated as 21 configurations. Ranges for requests built from per-token bounds stated. Sample donor table, link to the Closed AI Emissions Calculation and figure captions updated | None |
 : Changes in CLEER-Text-1226. {#tbl-changes-1226 tbl-colwidths="[11,11,9,17,30,22]"}
 
 A line-by-line comparison of the two versions of this report is available at <https://github.com/sustainableaigroup/CLEER-Tech-Report/compare/CLEER-Text-0926...CLEER-Text-1226>.
 
 ## B.3 Combined Effect and Earlier Periods {#b.3-combined-effect-and-earlier-periods}
 
-On the 21 closed models covered by both versions, the central value per output token is 1.50 times its CLEER-Text-0926 value and per input token 3.18 times. The estimate, the expected value used in calculations (§7.3), is 1.69 and 3.54 times the CLEER-Text-0926 value.
+On the 23 closed models covered by both versions, the central value per output token is 1.48 times its CLEER-Text-0926 value and per input token 3.12 times. The estimate, the expected value used in calculations (§7.3), is 1.66 and 3.45 times the CLEER-Text-0926 value.
 
 Per-token ratios understate the effect on use that is dominated by input tokens, such as agentic work with long, largely cached contexts. @tbl-reference-workload gives the effect on a fixed reference workload, kept the same across releases so that effects are comparable: the typical chat session and typical agentic session of the CLEER Dashboard, before verbosity adjustment, applied to each model. CLEER-Text-0926 values are as published, with cache reads at 10% of input energy. Every later step of the Closed AI Emissions Calculation scales with accelerator energy, so the same ratios apply to total emissions for a given grid factor, PUE and development ratio.
 
-| Reference session | GPU-served models (15) | Gemini models (6) |
+| Reference session | GPU-served models (16) | Gemini models (7) |
 |---|---|---|
 | Typical chat session | ×2.1 | ×1.06 |
-| Typical agentic session | ×4.2 | ×0.84 |
+| Typical agentic session | ×4.2 | ×0.86 |
 : Accelerator energy of the reference sessions, CLEER-Text-1226 estimate relative to the published CLEER-Text-0926 value: geometric mean across models. {#tbl-reference-workload tbl-colwidths="[34,33,33]"}
 
 <!-- REVIEW (Boris): confirm the earlier-period guidance below with the CAIEC-1226 F.2 wording and what has been said to licensees and their assurers. -->
@@ -73,12 +73,12 @@ Model-level changes are published as a list with one row per model, giving its s
 
 | Models | New | Re-characterized | Unchanged | Not estimated |
 |---|---:|---:|---:|---:|
-| Closed, GPU-served | 14 | 15 | 23 | 3 |
-| Closed, Gemini | 5 | 6 | 7 | – |
+| Closed, GPU-served | 16 | 16 | 22 | 1 |
+| Closed, Gemini | 5 | 7 | 6 | – |
 | Open (measured) | 11 | 3 | 13 | – |
 : Models by status in CLEER-Text-1226. Confidence bands follow the CLEER Dashboard: strong (above 0.85), good (0.55 to 0.85), weaker (0.30 to 0.55) and low (below 0.30). {#tbl-model-status tbl-colwidths="[32,17,17,17,17]"}
 
-Of the 21 re-characterized closed models, 12 use over 50% more energy per typical chat session and 15 over 50% more per typical agentic session; 2 Gemini models use 20–50% less per typical agentic session. Proxy confidence rose for all 15 GPU-served models.
+Of the 23 re-characterized closed models, 13 use over 50% more energy per typical chat session and 16 over 50% more per typical agentic session; 2 Gemini models use 20–50% less per typical agentic session. Proxy confidence rose for all 16 GPU-served models.
 
 ## B.5 Earlier Versions {#b.5-earlier-versions}
 
