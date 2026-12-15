@@ -109,7 +109,7 @@ format:
 #place(top + left, dx: 0.58in, dy: 4.8in)[
   #block(width: 6.90in)[
     #set par(leading: 0.72em)
-    #text(font: "Source Serif 4", size: 21pt, fill: rgb("#242424"))[
+    #text(font: "Source Serif 4", size: 21pt, hyphenate: false, fill: rgb("#242424"))[
       {{< meta report.subtitle >}}
     ]
   ]
@@ -179,7 +179,7 @@ format:
 The CLEER (Closed-model Latent Energy Estimation Range) methodology aims to estimate the accelerator energy consumption per output unit of different AI models, expressed as an estimate and an uncertainty range, for prefill (cached and uncached), and output tokens. It does this by using a four-stage process that consists of: 1) Testing open models to gather ground truth regarding power draw and latency; 2) Mapping closed- and open models to find the closest proxy architectures; 3) Projecting based on benchmarked power, throughput, and performance characteristics; 4) Distributing the weighted proxies to estimate the range of energy per input and output unit. The goal of this approach is to bridge the gap between open- and closed-model energy estimation and to allow users and developers to make more informed decisions.
 :::
 
-CLEER-Text-1226 is the first quarterly update of the methodology. It adds a second benchmarking round of 14 open models on B200 and B300 accelerators (11 new and 3 measured again), alongside the 21 open model configurations of the first round, and covers 21 closed models released since the previous version. The four stages are unchanged, but the second round measures two things the first could not: the energy of input (prefill) tokens, measured directly instead of inferred from decode runs, and speculative decoding, which most frontier providers use to serve their models. Closed models that outperform every proxy in the pool now receive a frontier adjustment, and the uncertainty range now includes disagreement between proxies as well as their measurement noise.
+CLEER-Text-1226 is the first quarterly update of the methodology. It adds a second benchmarking round of 14 open models on B200 and B300 accelerators (11 new and 3 measured again), alongside the 21 open model configurations of the first round, and covers 21 closed models released since the previous version. The four stages are unchanged. The second round also measures input (prefill) energy in separate runs, instead of inferring it from decode runs, and covers speculative decoding, which most frontier providers use to serve their models. Closed models that outperform every proxy in the pool now receive a frontier adjustment, and the uncertainty range now includes disagreement between proxies as well as their measurement noise.
 
 Each change was tested by holding out measured open models and estimating them as if they were closed (§7.4). On that test, the 95% range of CLEER-Text-1226 contains 75% of held-out models and every held-out model is estimated within a factor of 2, with no statistically significant bias. The changes raise most estimates for GPU-served closed models, input-token estimates most of all. On the 21 closed models covered by both versions, the central estimate per output token is 1.5 times its CLEER-Text-0926 value and per input token 3.2 times, while Gemini models change by less than 20% on output. Annex B records each change, its effect on results and the change for each model.
 
@@ -187,20 +187,20 @@ Each change was tested by holding out measured open models and estimating them a
 #grid(
   columns: (1fr, 1fr, 1fr),
   gutter: 12pt,
-  [#block(height: 1.18in, fill: rgb("#F5F1E9"), radius: 10pt, inset: 14pt, stroke: (top: 4pt + rgb("#2B6572")))[
-    #text(font: "Inter", size: 17pt, weight: "semibold", fill: rgb("#033845"))[4 STAGES]
+  [#block(height: 1.18in, fill: rgb("#F2E6D6"), radius: 10pt, inset: 14pt, stroke: (top: 4pt + rgb("#B8663B")))[
+    #text(font: "Inter", size: 24pt, weight: "bold", fill: rgb("#033845"))[30+]
     #v(8pt)
-    #text(font: "DM Mono", size: 6.4pt, fill: rgb("#4F747D"))[TEST · MAP · PROJECT · DISTRIBUTE]
+    #text(font: "DM Mono", size: 6.4pt, fill: rgb("#4F747D"))[OPEN MODELS, 7.9B–2.8T PARAMETERS]
   ]],
-  [#block(height: 1.18in, fill: rgb("#FBF2EA"), radius: 10pt, inset: 14pt, stroke: (top: 4pt + rgb("#B8663B")))[
-    #text(font: "Inter", size: 17pt, weight: "semibold", fill: rgb("#033845"))[5,200+ TESTS]
+  [#block(height: 1.18in, fill: rgb("#E4EAEB"), radius: 10pt, inset: 14pt, stroke: (top: 4pt + rgb("#2B6572")))[
+    #text(font: "Inter", size: 24pt, weight: "bold", fill: rgb("#033845"))[5,200+]
     #v(8pt)
-    #text(font: "DM Mono", size: 6.4pt, fill: rgb("#4F747D"))[27 OPEN MODELS, TWO ROUNDS]
+    #text(font: "DM Mono", size: 6.4pt, fill: rgb("#4F747D"))[TEST RUNS]
   ]],
-  [#block(height: 1.18in, fill: rgb("#EFF8F8"), radius: 10pt, inset: 14pt, stroke: (top: 4pt + rgb("#55BAC0")))[
-    #text(font: "Inter", size: 17pt, weight: "semibold", fill: rgb("#033845"))[4.5B+ TOKENS]
+  [#block(height: 1.18in, fill: rgb("#E4EAEB"), radius: 10pt, inset: 14pt, stroke: (top: 4pt + rgb("#2B6572")))[
+    #text(font: "Inter", size: 24pt, weight: "bold", fill: rgb("#033845"))[4.5B+]
     #v(8pt)
-    #text(font: "DM Mono", size: 6.4pt, fill: rgb("#4F747D"))[EMPIRICALLY BENCHMARKED]
+    #text(font: "DM Mono", size: 6.4pt, fill: rgb("#4F747D"))[TOKENS MEASURED]
   ]],
 )
 #v(10pt)
@@ -208,14 +208,15 @@ Each change was tested by holding out measured open models and estimating them a
 
 ```{=html}
 <div class="kpi-grid">
-  <div class="kpi"><div class="value">4 stages</div><div class="label">Test · Map · Project · Distribute</div></div>
-  <div class="kpi"><div class="value">5,200+ tests</div><div class="label">27 open models, two rounds</div></div>
-  <div class="kpi"><div class="value">4.5B+ tokens</div><div class="label">Empirically benchmarked</div></div>
+  <!-- PENDING (Nidhal): tile values to be updated with final KPIs -->
+  <div class="kpi"><div class="value">30+</div><div class="label">Open models, 7.9B–2.8T parameters</div></div>
+  <div class="kpi"><div class="value">5,200+</div><div class="label">Test runs</div></div>
+  <div class="kpi"><div class="value">4.5B+</div><div class="label">Tokens measured</div></div>
 </div>
 ```
 
 ::: {.version-note}
-CLEER-Text-{version} updates [CLEER-Text-{previous}](/CLEER-Tech-Report/{previous}/) ({previous-date}). Badges like this one appear only where a section's method or data changed. Open the badge to see what changed, how it affected the results, and a link to the corresponding section in CLEER-Text-{previous}. [Annex B](#annex-b-version-history) lists all changes, including clarifications and editorial fixes, with their effect on the energy estimates and the change for each model.
+CLEER-Text-{version} updates [CLEER-Text-{previous}](/CLEER-Tech-Report/{previous}/) ({previous-date}). Notes like this one appear only where a section's method or data changed. Each note says what changed and how it affected the results, and links to the change record in Annex B and to the same section in CLEER-Text-{previous}. [Annex B](#annex-b-version-history) lists all changes, including clarifications and editorial fixes, with their effect on the energy estimates and the change for each model.
 :::
 
 # 1. Introduction: The Black Box of Energy Consumption {#introduction-the-black-box-of-energy-consumption}
@@ -372,10 +373,10 @@ However, we must note that hyperscalers manage to keep the TPS quite consistent 
 In the first round, each configuration, composed of a model, expert parallelism level, a quantization level, type and number of GPUs, query length, and batch size, was tested three times to average out run-to-run noise. Additionally, instead of running all of the tests back to back, the entire run plan was randomized so the three runs of each configuration were spread out. This avoids systematic bias from thermal drift, GPU state carried from a previous run, or any other systematic bias that sequential runs would bake into the results.
 
 ::: {.change #C1226-05 type="method" from="0926"}
-Second-round runs measure each setting once over a steady window after warm-up, instead of three short bursts. Decode results average the 100- and 500-token prompts, power spread is the measured standard deviation of the power samples, throughput uses the number of requests actually running, and batch sizes stop at 384. Together these changes lower output-token energy by 6% on the 21 closed models covered by both versions (C1226-04 to C1226-08).
+Second-round runs measure each setting once over a steady-state window after warm-up, instead of three short bursts. Decode results average the 100- and 500-token prompts, power spread is the measured standard deviation of the power samples, throughput uses the number of requests actually running, and batch sizes stop at 384. Together these changes lower output-token energy by 6% on the 21 closed models covered by both versions (C1226-04 to C1226-08).
 :::
 
-The second round changes how each run is measured. Instead of three short bursts per configuration, each setting is run once and measured over a steady window of about 30 seconds after warm-up, which excludes start-up and tail effects from both speed and power and reflects sustained serving. Where memory limits cap the number of requests a configuration can run (Kimi K3 at a nominal batch of 384 runs 288 requests, for example), throughput and energy are computed for the requests actually running. Batch sizes stop at 384, since batch 512 is too slow for any realistic deployment and was never selected as a proxy in the first round. The first round estimated the spread of a run's power as its range divided by 3.92, treating the range as a 95% interval, because short bursts gave too few power samples for a direct estimate. With power sampled every 250 ms over the steady window, the second round measures the standard deviation directly; applying the first-round rule to second-round data gives the same energy, and an uncertainty within 1%.
+The second round changes how each run is measured. Instead of three short bursts per configuration, each setting is run once and measured over a steady-state window of about 30 seconds after warm-up. The window excludes start-up and tail effects from both speed and power, so it reflects sustained serving. Where memory limits cap the number of requests a configuration can run (Kimi K3 at a nominal batch of 384 runs 288 requests, for example), throughput and energy are computed for the requests actually running. Batch sizes stop at 384, since batch 512 is too slow for any realistic deployment and was never selected as a proxy in the first round. The first round estimated the spread of a run's power as its range divided by 3.92, treating the range as a 95% interval, because short bursts gave too few power samples for a direct estimate. With power sampled every 250 ms over the steady window, the second round measures the standard deviation directly; applying the first-round rule to second-round data gives the same energy, and an uncertainty within 1%.
 
 ## 4.2. Methodological Approach {#methodological-approach}
 
@@ -385,7 +386,7 @@ We selected computation backends according to what each accelerator can support,
 
 GPU-level energy consumption was logged using the [pynvml](https://pypi.org/project/pynvml/) package, sampling power draw and utilization independently on every GPU in the node every 100 milliseconds for the duration of each run. Each sample records a timestamp, elapsed time, GPU index, average, maximum, and minimum power draw, GPU and memory utilization, memory used, and temperature, and is joined against the benchmarking configuration that produced it, model, expert parallelism degree, and count, hardware, NVLink topology, and backend, together with the corresponding batch size, query length, and throughput metrics (prompt and completion tokens, decode tokens per second, per-request latency percentiles, and TTFT percentiles). This per-GPU, per-100ms resolution is what lets us isolate power draw at the individual configuration level rather than relying on node-level averages.
 
-Second-round runs sample power every 250 ms over each steady window and count tokens four ways: the server's running count of delivered output tokens, the streamed chunks, vLLM's token counters and the engine's step log. Speed is taken from the server's count (or the streamed chunks where the server sends none), because it counts only tokens delivered inside the steady window; the other two serve as cross-checks. On standard runs the four counts agree within 0.1%. On speculative decoding runs the step log also counts every drafted token, so it is never used for speed.
+Second-round runs sample power every 250 ms over each steady-state window and count tokens four ways: the server's running count of delivered output tokens, the streamed chunks, vLLM's token counters and the engine's step log. Speed is taken from the server's count (or the streamed chunks where the server sends none), because it counts only tokens delivered inside the steady-state window; the other two serve as cross-checks. On standard runs the four counts agree within 0.1%. On speculative decoding runs the step log also counts every drafted token, so it is never used for speed.
 
 ## 4.3. Exploring Throughput, Expert Parallelism, and Power Draw {#exploring-throughput-expert-parallelism-and-power-draw}
 
@@ -397,9 +398,9 @@ Across every batch size, we found that throughput increased monotonically with e
 
 ## 4.4. Prefill Measurement {#prefill-measurement}
 
-The first round measured decode runs only, and input energy was inferred from them (§7.1). In the second round, each model also runs separate prefill tests: long prompts that produce a single output token, at full load, measured over a stable window. These runs give the steady prefill throughput of the node, in input tokens per second, and its power while processing prompts. Because prefill is compute-bound, accelerators run close to their power limit, and energy per input token depends mainly on how fast the node processes prompt tokens. This mirrors disaggregated serving (§2.3), in which prefill runs on its own accelerators at full load. The highest prefill throughput measured in this round is 295,000 input tokens per second on a single node.
+The first round measured decode runs only, and input energy was inferred from them (§7.1). In the second round, each model also runs separate prefill tests: long prompts that produce a single output token, at full load, measured over a stable window. These runs give the sustained prefill throughput of the node, in input tokens per second, and its power while processing prompts. Because prefill is compute-bound, accelerators run close to their power limit, and energy per input token depends mainly on how fast the node processes prompt tokens. This mirrors disaggregated serving (§2.3), in which prefill runs on its own accelerators at full load. The highest prefill throughput measured in this round is 295,000 input tokens per second on a single node.
 
-The three open models measured in both rounds give a direct check of what this changes. With prefill measured directly, their input-token energy is 1.45 to 3.26 times the value derived from decode runs in the first round, while their output-token energy is 0.60 to 0.79 times the first-round value, reflecting the steady measurement window (§4.1). Most of the change in closed-model input energy in this version (§7.1) therefore comes from measuring prefill, and appears on open models whose energy is measured rather than estimated.
+The three open models measured in both rounds show what this changes on measured data. With prefill measured in its own runs, their input-token energy is 1.45 to 3.26 times the value derived from decode runs in the first round, while their output-token energy is 0.60 to 0.79 times the first-round value, reflecting the steady-state measurement window (§4.1). Most of the change in closed-model input energy in this version (§7.1) therefore comes from measuring prefill, and the same shift appears on the open models, which are measured, not estimated.
 
 ## 4.5. Speculative Decoding {#speculative-decoding}
 
@@ -420,11 +421,11 @@ Twelve of the 14 second-round models were also run with speculative decoding, us
 
 <!-- TODO (Nidhal): add bibliography entries for the acceptance-length sources (SPEED-Bench Table 1, TensorRT-LLM MTP blog, GLM-5 report Table 2, Ling and Ring 2.6 report, MiMo-V2-Flash report, LMSYS SGLang MTP blog, Aurora-Spec, Meta speculative decoding at scale, Red Hat EAGLE-3 card) and cite them in the caption above. -->
 
-The ranges come from published acceptance lengths for comparable models and draft settings, and deliberately exclude results on the easiest benchmarks and on tree-structured drafts, which report higher values than general traffic would produce. To check the forced-zero approach, the same setup (a Mistral Large 4 proxy with a 3-token drafter on two B200 GPUs) was run once with acceptance forced to zero and once with real acceptance. At batch sizes of 16 and 64, the predicted throughput matched the measured throughput within 0.4%; at an acceptance length of about 2.8, throughput was predicted within −1.1% to +0.5%, within run-to-run noise. Speculative decoding is used for output tokens only, never for prefill.
+The ranges come from published acceptance lengths for comparable models and draft settings, and exclude results on the easiest benchmarks and on tree-structured drafts, which report higher values than general traffic would produce. To check the forced-zero approach, the same setup (a Mistral Large 4 proxy with a 3-token drafter on two B200 GPUs) was run once with acceptance forced to zero and once with real acceptance. At batch sizes of 16 and 64, the predicted throughput matched the measured throughput within 0.4%; at an acceptance length of about 2.8, throughput was predicted within −1.1% to +0.5%, within run-to-run noise. Speculative decoding is used for output tokens only, never for prefill.
 
 ## 4.6. Accelerator Generations {#accelerator-generations}
 
-New benchmark runs use only current accelerator generations. A generation is current if it made up at least 10% of its manufacturer's new compute shipments, in H100 equivalents, in at least one of the four quarters before the release quarter, using Epoch AI's AI chip sales data[^epoch]. For CLEER-Text-1226, released in the fourth quarter of 2026, that window covers the fourth quarter of 2025 to the third quarter of 2026. The four-quarter window is deliberately wide, so that a generation still being deployed is not dropped too early.
+New benchmark runs use only current accelerator generations. A generation is current if it made up at least 10% of its manufacturer's new compute shipments, in H100 equivalents, in at least one of the four quarters before the release quarter, using Epoch AI's AI chip sales data[^epoch]. For CLEER-Text-1226, released in the fourth quarter of 2026, that window covers the fourth quarter of 2025 to the third quarter of 2026. The window spans four quarters so that a generation still being deployed is not dropped too early.
 
 On this rule, Hopper (H200) fell below 2% of Nvidia's new compute shipments in every quarter of the window and was not tested again, while Blackwell (B200 and B300) was current and benchmarked. Rubin reached 24% in the third quarter of 2026 but was not yet available to rent for this round. The rule decides which hardware is tested, not which measurements can be matched: first-round H200 runs stay in the proxy pool, because Hopper still serves existing models, and closed models released before 2025 continue to match H200 only. For Gemini, the rule sets the TPU generations in the simulation (Annex A).
 
@@ -571,10 +572,10 @@ A small number of proprietary models, such as Claude Fable, have an Omniscience 
 The output of this step is a range of the five nearest donors, those donors with their individual weights, and a standardized distance score showing how far the model sits from its neighbors compared to how far a typical donor sits from its own peers. This donor score is what separates a robust match from a best guess picked from far away, which tends to happen for models whose real architecture falls outside the donor pool. These scores are what we use for the next step, which takes the nearest open neighbors that we found for each closed model and uses them to estimate the energy draw of each model.
 
 ::: {.change #C1226-35 type="method" from="0926"}
-A closed model with a confidence score of zero is no longer estimated, and estimates with a confidence score below 0.30 carry a Low confidence label. In this version, one model is evaluated but not estimated (Claude Fable 5.2), and four are labeled Low confidence. No model covered by both versions is affected.
+A closed model with a confidence score of zero is no longer estimated, and estimates with a confidence score below 0.30 are published with a Low confidence label. In this version, one model is evaluated but not estimated (Claude Fable 5.2), and four are labeled Low confidence. No model covered by both versions is affected.
 :::
 
-A confidence score of zero means that no open model in the pool is close enough to the closed model in size and accuracy to carry any weight, so CLEER does not publish an estimate. In this version, that is the case for Claude Fable 5.2, which was evaluated but is not included; it is reassessed at each release as the proxy pool grows. Estimates with a confidence score below 0.30 are published with a Low confidence label, here and on the CLEER Dashboard, which groups confidence as strong (above 0.85), good (0.55 to 0.85), weaker (0.30 to 0.55) and low (below 0.30).
+A confidence score of zero means that no open model in the pool is close enough to the closed model in size and accuracy to receive any weight, so CLEER does not publish an estimate. In this version, that is the case for Claude Fable 5.2, which was evaluated but is not included; it is reassessed at each release as the proxy pool grows. Estimates with a confidence score below 0.30 are published with a Low confidence label, here and on the CLEER Dashboard, which groups confidence as strong (above 0.85), good (0.55 to 0.85), weaker (0.30 to 0.55) and low (below 0.30).
 
 # 6. Projecting: From Latency to Power {#projecting-from-latency-to-power}
 
@@ -618,11 +619,11 @@ The closed model's input speed is the number of prompt tokens on AA's long workl
 Output-token energy of closed models that outperform their proxies is now scaled by a frontier adjustment. It raises output-token energy by 9% on the 21 closed models covered by both versions, and by 42% on the four of them that score above every proxy in the pool (Claude Fable 5, Claude Opus 5, GPT-5.5 and GPT-5.6 Sol). Without it, 71% of held-out models would fall inside the 95% range, rather than 75% (§7.4) (C1226-31 and C1226-32).
 :::
 
-Projection assumes that a closed model's energy per token at a given speed resembles that of its closest open proxies at the same speed. The assumption weakens for models that are more capable than their proxies. A model that knows more than its proxies is probably larger, and a larger model served at the same speed draws more energy per token, so its proxies understate it. In CLEER-Text-0926, these models took the values of their proxies unadjusted. This mattered more with each release of frontier models, since the most capable closed models increasingly outperform every open model in the pool.
+Projection assumes that a closed model's energy per token at a given speed resembles that of its closest open proxies at the same speed. The assumption weakens for models that are more capable than their proxies. A model that knows more than its proxies is probably larger, and a larger model served at the same speed draws more energy per token, so its proxies understate it. In CLEER-Text-0926, these models took the values of their proxies unadjusted. The gap grew with each release, as the most capable closed models moved further ahead of every open model in the pool.
 
 CLEER-Text-1226 multiplies output-token energy by a frontier adjustment, $F = r^{\,2 + (L - L_0)/10}$. The base $r$ is the ratio of the closed model's AA-Omniscience accuracy to the weighted accuracy of its proxies, and the exponent of 2 comes from fits of accuracy to size and of size to energy on the measured open models. Accuracy alone cannot separate two models of equal accuracy when one is clearly more capable, so the exponent also rises with the model's lead $L$ over its proxies on the Artificial Analysis Intelligence Index, where $L_0$ is the lead expected at equal accuracy, fitted across the closed models. The slope of 1/10 was set by holding out the most accurate open models and estimating them from the rest. AA periodically recalibrates the Intelligence Index, so scores from earlier calibrations are first mapped onto the current one, using the models scored under both. A model with the same accuracy and capability as its proxies has an adjustment of 1. The adjustment applies to output tokens only: the same held-out test on input tokens showed that the adjustment is not needed there.
 
-For most closed models the adjustment is small: for 14 of the 29 GPU-served models estimated in this version it lies between 0.97 and 1.03. It exceeds 1.5 for five models, all released from June 2026 onward, and reaches 2.9 for the model furthest beyond the pool. These are also the models with the lowest confidence scores, and they carry the Low confidence label (§5.2). As the pool adds larger open models, the adjustment shrinks for the closed models those open models bracket.
+For most closed models the adjustment is small: for 14 of the 29 GPU-served models estimated in this version it lies between 0.97 and 1.03. It exceeds 1.5 for five models, all released from June 2026 onward, and reaches 2.9 for the model furthest beyond the pool. These are also the models with the lowest confidence scores, and they are labeled Low confidence (§5.2). As the pool adds larger open models, the adjustment shrinks for the closed models those open models bracket.
 
 ```{=typst}
 #pagebreak()
@@ -640,7 +641,7 @@ Input-token energy now comes from separate prefill runs at full load, instead of
 
 For model output, the energy per token is straightforward: $E_{\text{output/token}} = P_{\text{mean}} \times (1/\mathrm{TPS}) / 3600$, using the measured-average power curve and the percentile's TPS directly, and the frontier adjustment (§6.3) where it applies.
 
-For input, the energy per token comes from the proxies' prefill runs (§4.4): $E_{\text{input/token}} = P_{\text{prefill}} / (3600 \times X_{\text{prefill}})$, where $X_{\text{prefill}}$ is the node's steady prefill throughput in input tokens per second and $P_{\text{prefill}}$ its power while prefilling. The closed model's input speed (§6.2) is used to select which prefill setups match it, and does not enter the energy directly. CLEER-Text-0926 instead multiplied the power per request from decode runs by the slope of TTFT against prompt length. That approach applied decode-phase power to a compute-bound phase, and the slope could no longer be fitted for many recent models, for which AA measures a single prompt length only.
+For input, the energy per token comes from the proxies' prefill runs (§4.4): $E_{\text{input/token}} = P_{\text{prefill}} / (3600 \times X_{\text{prefill}})$, where $X_{\text{prefill}}$ is the node's sustained prefill throughput in input tokens per second and $P_{\text{prefill}}$ its power while prefilling. The closed model's input speed (§6.2) is used to select which prefill setups match it, and does not enter the energy directly. CLEER-Text-0926 derived input energy from decode-run power and the slope of TTFT against prompt length. Prefill runs measure the compute-bound phase on its own, and the slope can no longer be fitted for many recent models, for which AA now measures a single prompt length.
 
 Cache reads are assigned 10% of the energy of an uncached input token (50% for GPT-4o), the ratio providers apply to cached-input pricing. Cache writes are counted as uncached input, since writing to the cache processes the token in full.
 
@@ -652,7 +653,7 @@ Cache reads are assigned 10% of the energy of an uncached input token (50% for G
 
 ## 7.2. Combining Percentiles and Proxies {#combining-percentiles-and-proxies}
 
-Energy is computed at each of the five percentiles separately and then aggregated, with the percentiles weighted by a normal distribution, so that the median is weighted most heavily and the tails least, and with each proxy weighted by its clustering weight. Each result also comes with the number of proxy configurations matched and how far the closed model sat from its clustering neighbors.
+Energy is computed at each of the five percentiles separately and then aggregated, with the percentiles weighted by a normal distribution, so that the median is weighted most heavily and the tails least, and with each proxy weighted by its clustering weight. Each result also records the number of proxy configurations matched and the closed model's distance from its clustering neighbors.
 
 ## 7.3. Uncertainty and the Reported Estimate {#uncertainty-and-the-reported-estimate}
 
@@ -664,16 +665,13 @@ The uncertainty range now includes disagreement between proxies, on output and i
 Uncertainty is now multiplicative, and the reported estimate is the expected value of the resulting distribution, with a range of one geometric standard deviation, instead of a mean and an additive standard deviation. The expected value is on average 12% above the central value for output tokens and 11% for input tokens; lower bounds can no longer fall below zero (C1226-33 and C1226-34).
 :::
 
-CLEER-Text-0926 reported a mean and a standard deviation for each token type, and combined proxies by averaging their low and high values separately. Each proxy contributed only its own measurement noise, so proxies that disagreed with each other did not widen the range, even when one proxy implied three times the energy of another.
+CLEER-Text-0926 reported a mean and a standard deviation for each token type, built from each proxy's measurement noise. CLEER-Text-1226 also includes the disagreement between proxies, and combines the two following the law of total variance: the measurement noise within each proxy, as the variance of its power relative to its mean, pooled across proxies; and the disagreement between proxies, as the weighted variance of their energies. Both are computed on a logarithmic scale, because uncertainty about a closed model's energy is multiplicative (an estimate could be twice as high or half as low), and the result is a spread factor $f$. The energy is then described by a lognormal distribution, which never falls below zero and has a long upper tail, so its mean lies above its median by a factor of $\exp((\ln f)^2/2)$.
 
-CLEER-Text-1226 builds the uncertainty from both sources, following the law of total variance: the measurement noise within each proxy, as the variance of its power relative to its mean, pooled across proxies; and the disagreement between proxies, as the weighted variance of their energies. Both are computed on a logarithmic scale, because uncertainty about a closed model's energy is multiplicative (an estimate could be twice as high or half as low), and the result is a spread factor $f$. The energy is then described by a lognormal distribution, which never falls below zero and has a long upper tail, so its mean lies above its median by a factor of $\exp((\ln f)^2/2)$. For each token type CLEER reports:
-
-- **the estimate**, the expected value (mean) of that distribution. This is the value to use in calculations, since expected values add up correctly across tokens, requests and models;
-- **the range**, from the median divided by $f$ to the median multiplied by $f$, which contains the true value about 68% of the time (one geometric standard deviation). The 95% range runs from the median divided by $f^{1.96}$ to the median multiplied by $f^{1.96}$.
+For each token type, CLEER reports an estimate and a range. The estimate is the expected value (mean) of the distribution, and is the value to use in calculations, since expected values add up correctly across tokens, requests and models. The range runs from the median divided by $f$ to the median multiplied by $f$ and contains the true value about 68% of the time (one geometric standard deviation); the 95% range runs from the median divided by $f^{1.96}$ to the median multiplied by $f^{1.96}$.
 
 For the GPU-served closed models estimated in this version, the median spread factor is 1.8 for output tokens and 1.6 for input tokens.
 
-The difference from an ordinary standard deviation matters once ranges are this wide. An additive standard deviation describes a range of equal width on either side of the central value, such as 10 ± 6, which can reach below zero when the spread is large and understates how far the true value may lie above the estimate. A geometric standard deviation describes a range of equal ratio on either side of the median, such as 10 divided or multiplied by 1.8 (5.6 to 18), which stays positive and reflects that an estimate is as likely to be half the true value as twice it. A spread factor of 1.8 therefore means that the one-sigma range runs from the median divided by 1.8 to the median multiplied by 1.8.
+With ranges this wide, an additive and a geometric standard deviation give quite different results. An additive standard deviation describes a range of equal width on either side of the central value, such as 10 ± 6, which can reach below zero when the spread is large and understates how far the true value may lie above the estimate. A geometric standard deviation describes a range of equal ratio on either side of the median, such as 10 divided or multiplied by 1.8 (5.6 to 18), which stays positive and reflects that an estimate is as likely to be half the true value as twice it.
 
 The 28 models retained from CLEER-Text-0926 keep their published mean and additive standard deviation. Their one-sigma range is the mean minus to plus one standard deviation, and their 95% range the mean minus to plus 1.96 standard deviations. Both kinds of row therefore give an estimate, a one-sigma range and a 95% range, and can be used the same way in calculations. The range for a request or a workload is built by adding the per-token bounds for each token type, since all token types of a model share the same uncertainty about its size, hardware and proxies.
 
@@ -688,9 +686,9 @@ Every change in this version was tested end to end on the measured open models. 
 | Without proxy disagreement in the range | 17% | 16% | 71% | 0.84 |
 : End-to-end validation of output-token energy on 24 held-out open models (38 cases with speculative settings). The typical ratio is the geometric mean of the estimate divided by the measured energy; above 1 means overestimation. {#tbl-validation tbl-colwidths="[34,14,20,14,18]"}
 
-Three results stand out. Proxy disagreement is what makes the range informative: without it, fewer than one held-out model in five falls inside the 95% range. Speculative decoding curves raise coverage from 67% to 75% and remove the underestimate that remains with plain decoding curves only. And the method shows no statistically significant bias: the confidence interval of the typical ratio includes 1, both for the 24 models that can be bracketed and for all 27.
+Without proxy disagreement, fewer than one held-out model in five falls inside the 95% range. Speculative decoding curves raise coverage from 67% to 75% and remove the underestimate that remains with plain decoding curves only. The method shows no statistically significant bias: the confidence interval of the typical ratio includes 1, both for the 24 models that can be bracketed and for all 27.
 
-The 95% range is still narrower than its name implies, containing 75% of held-out models rather than 95%, so it is best read as a central band rather than a guaranteed bound; we track coverage at each release. For input tokens, the same test places 96% of held-out models inside the 95% range and all of them within a factor of 2.
+The 95% range still contains fewer held-out models than its name implies: 75%, against a nominal 95%. It is best read as a central band, not a guaranteed bound, and we report its coverage at each release. For input tokens, the same test places 96% of held-out models inside the 95% range and all of them within a factor of 2.
 
 # 8. Conclusion {#conclusion}
 

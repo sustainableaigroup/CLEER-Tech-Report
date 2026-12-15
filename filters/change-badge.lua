@@ -1,5 +1,5 @@
 --[[
-change-badge.lua: render ::: {.change} blocks as "Changed in <version>" badges.
+change-badge.lua: render ::: {.change} blocks as "Updated in <version>" change notes.
 
   ::: {.change #C1226-04 type="data" from="0926" anchor="model-development"}
   One or two sentences: what changed and the effect on results.
@@ -39,36 +39,55 @@ local function badge(div, section_id)
   local kind = (div.attributes["type"] or "change"):lower()
   local from = div.attributes["from"] or ""
   local anchor = div.attributes["anchor"] or section_id or ""
-  local kind_label = kind:sub(1, 1):upper() .. kind:sub(2)
+  local KIND_LABELS = { data = "New data", method = "Method change",
+                        clarification = "Clarification", editorial = "Editorial" }
+  local kind_label = KIND_LABELS[kind] or (kind:sub(1, 1):upper() .. kind:sub(2))
+  local record_anchor = "b.2-changes-in-cleer-text-" .. current
 
   if quarto.doc.is_format("html") then
     local prev = ""
     if from ~= "" then
       local href = "/CLEER-Tech-Report/" .. from .. "/" .. (anchor ~= "" and ("#" .. anchor) or "")
-      prev = '<a class="saig-change-prev" href="' .. esc(href) .. '">View this section in CLEER-Text-'
-        .. esc(from) .. ' →</a>'
+      prev = '<a class="saig-change-prev" href="' .. esc(href) .. '">See this section in CLEER-Text-'
+        .. esc(from) .. '</a>'
+    end
+    local record = ""
+    if id ~= "" then
+      record = '<a class="saig-change-record" href="#' .. esc(record_anchor) .. '">Change record ' .. esc(id) .. ' in Annex B</a>'
     end
     local open = pandoc.RawBlock("html",
       '<div class="saig-change saig-change-' .. esc(kind) .. '"' ..
       (id ~= "" and (' id="' .. esc(id) .. '"') or "") .. '><details>' ..
-      '<summary><span class="saig-change-pill">Changed in ' .. esc(current) .. '</span>' ..
-      '<span class="saig-change-meta">' .. esc(id) .. ' · ' .. esc(kind_label) .. '</span></summary>' ..
+      '<summary><span class="saig-change-pill">Updated in ' .. esc(current) .. '</span>' ..
+      '<span class="saig-change-type">' .. esc(kind_label) .. '</span></summary>' ..
       '<div class="saig-change-body">')
-    local close = pandoc.RawBlock("html", prev .. '</div></details></div>')
+    local close = pandoc.RawBlock("html",
+      '<div class="saig-change-foot">' .. record .. prev .. '</div></div></details></div>')
     local out = pandoc.List({ open })
     out:extend(div.content)
     out:insert(close)
     return out
   elseif quarto.doc.is_format("typst") then
-    local label = "CHANGED IN " .. current .. " · " .. id .. " · " .. kind_label:upper()
-    if from ~= "" then
-      label = label .. " · PREVIOUSLY CLEER-TEXT-" .. from
+    local foot = {}
+    if id ~= "" then table.insert(foot, "Change record " .. id .. " in Annex B") end
+    if from ~= "" then table.insert(foot, "Previous version: CLEER-Text-" .. from) end
+    local pill = function(txt, fill, ink, stroke)
+      return '#box(fill: ' .. fill .. ', stroke: ' .. stroke .. ', radius: 8pt, inset: (x: 6pt, y: 2.5pt))[' ..
+        '#text(font: "Inter", size: 6.8pt, weight: "bold", tracking: 0.4pt, fill: ' .. ink .. ')[' .. typst_esc(txt) .. ']]'
     end
     local open = pandoc.RawBlock("typst",
-      '#block(width: 100%, inset: (left: 9pt, top: 5pt, bottom: 5pt), stroke: (left: 2pt + rgb("#B8663B")), fill: rgb("#F5F1E9"))[' ..
-      '#text(font: "DM Mono", size: 7.5pt, fill: rgb("#B8663B"))[' .. typst_esc(label) .. '] \\\n')
+      '#block(width: 100%, breakable: false, radius: 6pt, inset: (x: 10pt, top: 7pt, bottom: 8pt), ' ..
+      'stroke: 0.6pt + rgb("#E3C9B5"), fill: rgb("#FBF6F0"))[' ..
+      pill(("Updated in " .. current):upper(), 'rgb("#B8663B")', 'white', 'none') .. ' ' ..
+      pill(kind_label:upper(), 'white', 'rgb("#2B6572")', '0.6pt + rgb("#2B6572")') ..
+      '\n#v(2pt)\n#set text(size: 9.5pt)\n')
     local out = pandoc.List({ open })
     out:extend(div.content)
+    if #foot > 0 then
+      out:insert(pandoc.RawBlock("typst",
+        '#text(font: "Inter", size: 7pt, fill: rgb("#5D7076"))[' ..
+        table.concat((function() local t = {} for _, f in ipairs(foot) do table.insert(t, typst_esc(f)) end return t end)(), ' #h(16pt) ') .. ']'))
+    end
     out:insert(pandoc.RawBlock("typst", "]"))
     return out
   end
@@ -120,7 +139,7 @@ local function version_note(div)
   local out = pandoc.List({ pandoc.RawBlock("html",
     '<div class="saig-change saig-change-note"><details open>' ..
     '<summary><span class="saig-change-pill">Updated in ' .. esc(current) .. '</span>' ..
-    '<span class="saig-change-meta">About this version</span></summary>' ..
+    '<span class="saig-change-type">About this version</span></summary>' ..
     '<div class="saig-change-body">') })
   out:extend(content)
   out:insert(pandoc.RawBlock("html", '</div></details></div>'))
