@@ -671,7 +671,7 @@ CLEER-Text-1226 builds the uncertainty from both sources, following the law of t
 - **the estimate**, the expected value (mean) of that distribution. This is the value to use in calculations, since expected values add up correctly across tokens, requests and models;
 - **the range**, from the median divided by $f$ to the median multiplied by $f$, which contains the true value about 68% of the time (one geometric standard deviation). The 95% range runs from the median divided by $f^{1.96}$ to the median multiplied by $f^{1.96}$.
 
-For the GPU-served closed models estimated in this version, the median spread factor is 1.8 for output tokens and 1.6 for input tokens. The 30 models retained from CLEER-Text-0926 keep their mean and standard deviation. The range for a request or a workload is built by adding the per-token bounds for each token type, since all token types of a model share the same uncertainty about its size, hardware and proxies.
+For the GPU-served closed models estimated in this version, the median spread factor is 1.8 for output tokens and 1.6 for input tokens. The 28 models retained from CLEER-Text-0926 keep their mean and standard deviation. The range for a request or a workload is built by adding the per-token bounds for each token type, since all token types of a model share the same uncertainty about its size, hardware and proxies.
 
 ## 7.4. Validation {#validation}
 
