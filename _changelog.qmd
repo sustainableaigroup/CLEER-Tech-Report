@@ -14,7 +14,7 @@ Each version of this report describes one release of CLEER per-token accelerator
 
 | Report version | Published | CLEER factor release | Calculation version | Method changes | Status |
 |---|---|---|---|---|---|
-| CLEER-Text-1226 | December 2026 | 1226 | CAIEC-1226 | Yes (B.2) | Latest |
+| CLEER-Text-1226 | 21 December 2026 | 1226 | CAIEC-1226 | Yes (B.2) | Latest |
 | CLEER-Text-0926 | 29 September 2026 | 0926 | CAIEC-0926 | Initial release | Superseded |
 : Report versions and the CLEER factor releases they describe. {#tbl-version-compatibility tbl-colwidths="[18,16,16,16,18,16]"}
 
@@ -60,7 +60,13 @@ Per-token ratios understate the effect on use that is dominated by input tokens,
 
 <!-- REVIEW (Boris): confirm the earlier-period guidance below with the CAIEC-1226 F.2 wording and what has been said to licensees and their assurers. -->
 
-These changes are improvements in measurement and method, not changes in how the models are served. CLEER-Text-1226 values therefore replace the CLEER-Text-0926 values for the same models rather than describing a change over time. Consistent with the Closed AI Emissions Calculation (CAIEC-1226, Annex F.2), users should recalculate earlier periods with CLEER-Text-1226 values where the combined effect crosses their own significance threshold, and should not report the difference between versions as a change in emissions. Models released before 2026 keep their values in this version, so earlier periods that used only those models are unaffected.
+The changes in this version improve measurement and method; they do not reflect any change in how the models are served. CLEER-Text-1226 values therefore replace the CLEER-Text-0926 values for the same models, rather than describing a change over time. Under the GHG Protocol, changes in calculation methodology or improvements in the accuracy of emission factors trigger recalculation of the base year and earlier periods when their effect is significant, against a threshold each company sets and discloses. Consistent with the Closed AI Emissions Calculation (CAIEC-1226, Annex F.2), users should therefore:
+
+- calculate the current reporting period with CLEER-Text-1226 values;
+- recalculate the base year and any earlier periods they report alongside it with CLEER-Text-1226 values, applied to the same activity data, where the change crosses their significance threshold, and disclose the recalculation and its reason;
+- not report the difference between versions as a change in emissions.
+
+Because CLEER factors are specific to a model and not to a period, recalculation only requires applying the new values to the token activity already collected. Models released before 2026 keep their values in this version, so periods that used only those models are unaffected. Method changes are made once a year; quarterly releases add models and measurements under the same method, and their effects can be assessed together at the next annual release (VERSIONING.md).
 
 ## B.4 Model Change List {#b.4-model-change-list}
 

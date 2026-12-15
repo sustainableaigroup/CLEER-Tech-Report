@@ -9,7 +9,7 @@ report:
   subtitle: "An empirical framework for estimating the accelerator energy use of closed AI model inference."
   authors: "Nidhal Jegham, Chan Young Koh, Boris Gamazaychikov, and Sasha Luccioni"
   version: "CLEER-Text-1226"
-  date: "DECEMBER 2026 (DRAFT)"
+  date: "21 DECEMBER 2026 (DRAFT)"
   pdf-file: "CLEER-Text-1226.pdf"
   permalink: "https://reports.sustainableaigroup.com/CLEER-Tech-Report/1226/"
 
@@ -444,7 +444,7 @@ While it is possible to measure the energy consumption of open models across a v
 Closed-model speed, accuracy and capability data now runs to 29 November 2026, and 19 closed models released since the previous version are covered, 5 of them Gemini models. The size-estimation pool grows from 40 to 51 open models. On its own, the new data raises output-token energy by 8% on the 21 closed models covered by both versions. See Annex B for the full list of models.
 :::
 
-CLEER-Text-1226 estimates 40 closed models: the 29 GPU-served models and 11 Gemini models released in 2026. The 30 closed models released before 2026 keep their CLEER-Text-0926 values and method in this version. <!-- TODO (team): state the reason for keeping pre-2026 models on 0926 values. --> Annex B lists every model and its status.
+CLEER-Text-1226 estimates 40 closed models: the 29 GPU-served models and 11 Gemini models released in 2026. The 30 closed models released before 2026 keep their CLEER-Text-0926 values and method in this version. <!-- REVIEW (team): replace with the agreed update-window rule and its reason; see the team review questions doc. --> Annex B lists every model and its status.
 
 For each closed model in scope, we estimate their active parameter count by using a nearest neighbor regression, weighting the five nearest neighbors by distance based on features that are actually observable for closed models, such as benchmark performance, price for input and output tokens, context window, etc. While using the top 5 correlated variables yields higher cross-validation accuracy than using a single metric, that cross-validation is biased for a specific reason: pricing is a valid proxy for open models but breaks down for closed models, which tend to carry wider or narrower profit margins than open ones. In fact, these margins can reflect subsidization, strategic pricing, or platform lock-in rather than the actual cost of compute. 
 
