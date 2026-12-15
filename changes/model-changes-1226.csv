@@ -1,0 +1,101 @@
+model,kind,developer,status,confidence_0926,confidence_1226,proxy_changes,chat_request_change,agentic_request_change,reason
+Claude Haiku 5.5,closed,Anthropic,new,,medium,,,,Released since CLEER-Text-0926
+Claude Opus 5.5,closed,Anthropic,new,,low,,,,Released since CLEER-Text-0926
+Claude Sonnet 5.5,closed,Anthropic,new,,high,,,,Released since CLEER-Text-0926
+GPT-6 Astra,closed,OpenAI,new,,low,,,,Released since CLEER-Text-0926
+GPT-6 Luna,closed,OpenAI,new,,medium,,,,Released since CLEER-Text-0926
+GPT-6 Sol,closed,OpenAI,new,,high,,,,Released since CLEER-Text-0926
+GPT-6.1 Sol,closed,OpenAI,new,,low,,,,Released since CLEER-Text-0926
+GPT-6.1 Terra,closed,OpenAI,new,,high,,,,Released since CLEER-Text-0926
+GPT-6.2 Sol,closed,OpenAI,new,,low,,,,Released since CLEER-Text-0926
+Gemini 3.8 Flash,closed,Google,new,,n/a (TPU simulation),,,,Released since CLEER-Text-0926; TPU simulation (Annex A)
+Gemini 4 Argon,closed,Google,new,,n/a (TPU simulation),,,,Released since CLEER-Text-0926; TPU simulation (Annex A)
+Gemini 4 Carbon,closed,Google,new,,n/a (TPU simulation),,,,Released since CLEER-Text-0926; TPU simulation (Annex A)
+Gemini 4 Hydrogen,closed,Google,new,,n/a (TPU simulation),,,,Released since CLEER-Text-0926; TPU simulation (Annex A)
+Gemini 4 Neon,closed,Google,new,,n/a (TPU simulation),,,,Released since CLEER-Text-0926; TPU simulation (Annex A)
+Grok 4.5,closed,SpaceXAI,new,,high,,,,Released since CLEER-Text-0926
+Grok 4.6,closed,SpaceXAI,new,,high,,,,Released since CLEER-Text-0926
+Grok 4.7,closed,SpaceXAI,new,,high,,,,Released since CLEER-Text-0926
+Solar Mini 4,closed,Upstage,new,,high,,,,Released since CLEER-Text-0926
+Solar Pro 4,closed,Upstage,new,,high,,,,Released since CLEER-Text-0926
+Claude Fable 5.1,closed,Anthropic,not estimated,,below 0.1,,,,Confidence below the 0.1 threshold (C1226-35)
+Claude Fable 5.2,closed,Anthropic,not estimated,,below 0.1,,,,Confidence below the 0.1 threshold (C1226-35)
+GPT-6.2 Astra,closed,OpenAI,not estimated,,below 0.1,,,,Confidence below the 0.1 threshold (C1226-35)
+Claude Fable 5,closed,Anthropic,re-characterized,low,low,"added: Kimi K3.1 Pro, Muse Spark Open; removed: DeepSeek V3 0324, MiMo-V2.5-Pro","up, over 50%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21); frontier adjustment (C1226-31)
+Claude Opus 4.6,closed,Anthropic,re-characterized,medium,high,"added: Kimi K3.1 Pro, Muse Spark Open; removed: DeepSeek V3 0324, MiMo-V2.5-Pro","up, over 50%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21)
+Claude Opus 4.7,closed,Anthropic,re-characterized,medium,high,"added: Kimi K3.1 Pro, Muse Spark Open; removed: DeepSeek V3 0324, MiMo-V2.5-Pro","up, over 50%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21)
+Claude Opus 4.8,closed,Anthropic,re-characterized,medium,high,"added: Kimi K3.1 Pro, Muse Spark Open; removed: DeepSeek V3 0324, MiMo-V2.5-Pro","up, over 50%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21)
+Claude Opus 5,closed,Anthropic,re-characterized,medium,medium,"added: Kimi K3.1 Pro, Muse Spark Open; removed: DeepSeek V3 0324, MiMo-V2.5-Pro","up, over 50%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21); frontier adjustment (C1226-31)
+Claude Sonnet 4.6,closed,Anthropic,re-characterized,high,high,"added: DeepSeek V4.1 Flash, Ling 3.0 Tiny, Muse Spark Open, Qwen3.8-2.4T; removed: DeepSeek V3 0324, Kimi K2.6, MiMo-V2.5-Pro, Qwen3.5 397B A17B","up, over 50%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21)
+Claude Sonnet 5,closed,Anthropic,re-characterized,high,high,"added: DeepSeek V4.1 Flash, Ling 3.0 Tiny, Muse Spark Open; removed: DeepSeek V3 0324, DeepSeek V4 Pro, Qwen3.5 397B A17B","down, under 5%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21)
+GPT-5.3,closed,OpenAI,re-characterized,medium,high,"added: Kimi K3.1 Pro, Muse Spark Open; removed: DeepSeek V3 0324, MiMo-V2.5-Pro","up, over 50%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21)
+GPT-5.4,closed,OpenAI,re-characterized,medium,high,"added: Kimi K3.1 Pro, Muse Spark Open; removed: DeepSeek V3 0324, MiMo-V2.5-Pro","up, over 50%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21)
+GPT-5.4 mini,closed,OpenAI,re-characterized,low,medium,"added: Ling 3.0 Tiny, MiMo-V2.6-Flash; removed: Qwen3 Next 80B A3B, gpt-oss-120b","up, over 50%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21); frontier adjustment (C1226-31)
+GPT-5.4 nano,closed,OpenAI,re-characterized,medium,high,added: Qwen3.8-Flash-Next; removed: Qwen3 30B,"up, 20-50%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21)
+GPT-5.5,closed,OpenAI,re-characterized,medium,medium,"added: Kimi K3.1 Pro, Muse Spark Open; removed: DeepSeek V3 0324, MiMo-V2.5-Pro","up, over 50%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21); frontier adjustment (C1226-31)
+GPT-5.6 Luna,closed,OpenAI,re-characterized,low,medium,"added: Ling 3.0 Tiny, MiMo-V2.6-Flash; removed: Qwen3 Next 80B A3B, gpt-oss-120b","up, over 50%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21); frontier adjustment (C1226-31)
+GPT-5.6 Sol,closed,OpenAI,re-characterized,medium,medium,"added: Kimi K3.1 Pro, Muse Spark Open; removed: DeepSeek V3 0324, MiMo-V2.5-Pro","up, over 50%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21); frontier adjustment (C1226-31)
+GPT-5.6 Terra,closed,OpenAI,re-characterized,high,high,"added: Kimi K3.1 Pro, MiniMax-M3.1-Flash, Muse Spark Open; removed: DeepSeek V3 0324, DeepSeek V4 Flash, Kimi K3","down, 5-20%","up, over 50%",New proxies and benchmarking round (C1226-01); measured prefill (C1226-21)
+Gemini 3.1 Flash-Lite,closed,Google,re-characterized,n/a (TPU simulation),n/a (TPU simulation),,"down, under 5%","down, 20-50%","Gemini speed inputs and input speed (C1226-26, C1226-03)"
+Gemini 3.1 Pro,closed,Google,re-characterized,n/a (TPU simulation),n/a (TPU simulation),,"up, 5-20%","up, under 5%","Gemini speed inputs and input speed (C1226-26, C1226-03)"
+Gemini 3.5 Flash,closed,Google,re-characterized,n/a (TPU simulation),n/a (TPU simulation),,"up, 5-20%","down, under 5%","Gemini speed inputs and input speed (C1226-26, C1226-03)"
+Gemini 3.5 Flash-Lite,closed,Google,re-characterized,n/a (TPU simulation),n/a (TPU simulation),,"up, under 5%","down, 20-50%","Gemini speed inputs and input speed (C1226-26, C1226-03)"
+Gemini 3.6 Flash,closed,Google,re-characterized,n/a (TPU simulation),n/a (TPU simulation),,"up, 5-20%","up, under 5%","Gemini speed inputs and input speed (C1226-26, C1226-03)"
+Gemini 3.7 Flash,closed,Google,re-characterized,n/a (TPU simulation),n/a (TPU simulation),,"up, under 5%","down, 5-20%","Gemini speed inputs and input speed (C1226-26, C1226-03)"
+Claude Haiku 3.5,closed,Anthropic,unchanged,medium,medium,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Claude Haiku 4.5,closed,Anthropic,unchanged,medium,medium,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Claude Opus 3,closed,Anthropic,unchanged,low,low,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Claude Opus 4,closed,Anthropic,unchanged,medium,medium,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Claude Opus 4.1,closed,Anthropic,unchanged,medium,medium,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Claude Opus 4.5,closed,Anthropic,unchanged,medium,medium,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Claude Sonnet 4,closed,Anthropic,unchanged,high,high,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Claude Sonnet 4.5,closed,Anthropic,unchanged,high,high,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+GPT-4.1,closed,OpenAI,unchanged,medium,medium,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+GPT-4.1 mini,closed,OpenAI,unchanged,high,high,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+GPT-4.1 nano,closed,OpenAI,unchanged,medium,medium,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+GPT-4o (Aug),closed,OpenAI,unchanged,medium,medium,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+GPT-4o mini,closed,OpenAI,unchanged,medium,medium,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+GPT-5,closed,OpenAI,unchanged,medium,medium,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+GPT-5 mini,closed,OpenAI,unchanged,medium,medium,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+GPT-5 nano,closed,OpenAI,unchanged,medium,medium,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+GPT-5.1,closed,OpenAI,unchanged,medium,medium,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+GPT-5.2,closed,OpenAI,unchanged,medium,medium,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Gemini 2.0 Flash,closed,Google,unchanged,n/a (TPU simulation),n/a (TPU simulation),,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Gemini 2.0 Flash-Lite,closed,Google,unchanged,n/a (TPU simulation),n/a (TPU simulation),,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Gemini 2.5 Flash,closed,Google,unchanged,n/a (TPU simulation),n/a (TPU simulation),,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Gemini 2.5 Flash-Lite,closed,Google,unchanged,n/a (TPU simulation),n/a (TPU simulation),,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Gemini 2.5 Pro,closed,Google,unchanged,n/a (TPU simulation),n/a (TPU simulation),,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Gemini 3 Flash,closed,Google,unchanged,n/a (TPU simulation),n/a (TPU simulation),,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Gemini 3 Pro,closed,Google,unchanged,n/a (TPU simulation),n/a (TPU simulation),,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Nova 2.0 Lite,closed,Amazon,unchanged,medium,medium,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Nova Lite,closed,Amazon,unchanged,low,low,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Nova Micro,closed,Amazon,unchanged,low,low,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+Nova Pro,closed,Amazon,unchanged,medium,medium,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+o4-mini,closed,OpenAI,unchanged,medium,medium,,none,none,Released before 2026; keeps its CLEER-Text-0926 values
+DeepSeek V4.1 Flash,open,DeepSeek,new,,measured,,,,Measured in the second benchmarking round (C1226-01)
+Inkling 2 Small,open,Thinking Machines,new,,measured,,,,Measured in the second benchmarking round (C1226-01)
+Kimi K3.1 Pro,open,Moonshot AI,new,,measured,,,,Measured in the second benchmarking round (C1226-01)
+Ling 3.0 Tiny,open,InclusionAI,new,,measured,,,,Measured in the second benchmarking round (C1226-01)
+MiMo-V2.6-Flash,open,Xiaomi,new,,measured,,,,Measured in the second benchmarking round (C1226-01)
+MiniMax-M3.1-Flash,open,MiniMax,new,,measured,,,,Measured in the second benchmarking round (C1226-01)
+Mistral Large 4,open,Mistral,new,,measured,,,,Measured in the second benchmarking round (C1226-01)
+Muse Spark Open,open,Meta,new,,measured,,,,Measured in the second benchmarking round (C1226-01)
+Nemotron 3.5 Lightning,open,NVIDIA,new,,measured,,,,Measured in the second benchmarking round (C1226-01)
+Qwen3.8-2.4T,open,Alibaba,new,,measured,,,,Measured in the second benchmarking round (C1226-01)
+Qwen3.8-Flash-Next,open,Alibaba,new,,measured,,,,Measured in the second benchmarking round (C1226-01)
+DeepSeek V4 Flash,open,DeepSeek,re-measured,measured,measured,,"down, 20-50%","up, 20-50%","Measured again with steady windows, prefill runs and speculative decoding (C1226-01)"
+DeepSeek V4 Pro,open,DeepSeek,re-measured,measured,measured,,"down, 20-50%","up, over 50%","Measured again with steady windows, prefill runs and speculative decoding (C1226-01)"
+Kimi K3,open,Moonshot AI,re-measured,measured,measured,,"down, 5-20%","up, over 50%","Measured again with steady windows, prefill runs and speculative decoding (C1226-01)"
+DeepSeek V3 0324,open,DeepSeek,unchanged,measured,measured,,none,none,First-round measurement kept
+GLM-4.7,open,Zhipu (Z.ai),unchanged,measured,measured,,none,none,First-round measurement kept
+GLM-5.2,open,Zhipu (Z.ai),unchanged,measured,measured,,none,none,First-round measurement kept
+Gemma 4 26B A4B,open,Google,unchanged,measured,measured,,none,none,First-round measurement kept
+Kimi K2.6,open,Moonshot AI,unchanged,measured,measured,,none,none,First-round measurement kept
+MiMo-V2.5-Pro,open,Xiaomi,unchanged,measured,measured,,none,none,First-round measurement kept
+MiniMax-M3,open,MiniMax,unchanged,measured,measured,,none,none,First-round measurement kept
+Qwen3 235B,open,Alibaba,unchanged,measured,measured,,none,none,First-round measurement kept
+Qwen3 30B,open,Alibaba,unchanged,measured,measured,,none,none,First-round measurement kept
+Qwen3 Next 80B A3B,open,Alibaba,unchanged,measured,measured,,none,none,First-round measurement kept
+Qwen3.5 397B A17B,open,Alibaba,unchanged,measured,measured,,none,none,First-round measurement kept
+gpt-oss-120b,open,OpenAI,unchanged,measured,measured,,none,none,First-round measurement kept
+gpt-oss-20b,open,OpenAI,unchanged,measured,measured,,none,none,First-round measurement kept

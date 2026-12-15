@@ -8,10 +8,10 @@ report:
   expansion: "Closed-model Latent Energy Estimation Range"
   subtitle: "An empirical framework for estimating the accelerator energy use of closed AI model inference."
   authors: "Nidhal Jegham, Chan Young Koh, Boris Gamazaychikov, and Sasha Luccioni"
-  version: "CLEER-Text-0926"
-  date: "29 SEPTEMBER 2026"
-  pdf-file: "CLEER-Text-0926.pdf"
-  permalink: "https://reports.sustainableaigroup.com/CLEER-Tech-Report/0926/"
+  version: "CLEER-Text-1226"
+  date: "DECEMBER 2026 (DRAFT)"
+  pdf-file: "CLEER-Text-1226.pdf"
+  permalink: "https://reports.sustainableaigroup.com/CLEER-Tech-Report/1226/"
 
 bibliography: references.bib
 lightbox: true
@@ -19,7 +19,7 @@ lightbox: true
 format:
   html: default
   typst:
-    output-file: "CLEER-Text-0926.pdf"
+    output-file: "CLEER-Text-1226.pdf"
 ---
 
 
@@ -43,7 +43,7 @@ format:
       <strong>Suggested citation</strong>
       <p>Jegham, N., Koh, C. Y., Gamazaychikov, B., &amp; Luccioni, S. (2026).
         <em>CLEER: Closed-model Latent Energy Estimation Range. Technical Report.</em>
-        Sustainable AI Group. Version CLEER-Text-0926.
+        Sustainable AI Group. Version CLEER-Text-1226.
         <a href="{{< meta report.permalink >}}">{{< meta report.permalink >}}</a>
       </p>
   
@@ -53,8 +53,8 @@ format:
     author       = {Jegham, Nidhal and Koh, Chan Young and Gamazaychikov, Boris and Luccioni, Sasha},
     howpublished = {Sustainable AI Group},
     year         = {2026},
-    month        = sep,
-    note         = {Version CLEER-Text-0926},
+    month        = dec,
+    note         = {Version CLEER-Text-1226},
     url          = &#123;{{< meta report.permalink >}}&#125;
   }</pre>
       <button type="button" class="saig-cite-copy"
@@ -173,11 +173,15 @@ format:
 )[#it]
 ```
 
-# Executive Summary
+# Executive Summary {#executive-summary}
 
 ::: {.lede}
-The CLEER (Closed-model Latent Energy Estimation Range) methodology aims to estimate the accelerator energy consumption per output unit of different AI models, expressed as a mean and standard deviation, for prefill (cached and uncached), and output tokens. It does this by using a four-stage process that consists of: 1) Testing open models to gather ground truth regarding power draw and latency; 2) Mapping closed- and open models to find the closest proxy architectures; 3) Projecting based on benchmarked power, throughput, and performance characteristics; 4) Distributing the weighted proxies to estimate the range of energy per input and output unit. The goal of this approach is to bridge the gap between open- and closed-model energy estimation and to allow users and developers to make more informed decisions.
+The CLEER (Closed-model Latent Energy Estimation Range) methodology aims to estimate the accelerator energy consumption per output unit of different AI models, expressed as an estimate and an uncertainty range, for prefill (cached and uncached), and output tokens. It does this by using a four-stage process that consists of: 1) Testing open models to gather ground truth regarding power draw and latency; 2) Mapping closed- and open models to find the closest proxy architectures; 3) Projecting based on benchmarked power, throughput, and performance characteristics; 4) Distributing the weighted proxies to estimate the range of energy per input and output unit. The goal of this approach is to bridge the gap between open- and closed-model energy estimation and to allow users and developers to make more informed decisions.
 :::
+
+CLEER-Text-1226 is the first quarterly update of the methodology. It adds a second benchmarking round of 14 open models on B200 and B300 accelerators, which brings the pool of measured proxies from 16 to 27 open models, and covers 19 closed models released since the previous version. The four stages are unchanged, but the second round measures two things the first could not: the energy of input (prefill) tokens, measured directly instead of inferred from decode runs, and speculative decoding, which most frontier providers use to serve their models. Closed models that outperform every proxy in the pool now receive a frontier adjustment, and the uncertainty range now includes disagreement between proxies as well as their measurement noise.
+
+Each change was tested by holding out measured open models and estimating them as if they were closed (§7.4). On that test, the 95% range of CLEER-Text-1226 contains 75% of held-out models, compared with 25% for the previous method applied to the same measurements, and the typical held-out model is estimated without systematic bias. The changes raise most estimates for GPU-served closed models, input-token estimates most of all. On the 21 closed models covered by both versions, the central estimate per output token is 1.5 times its CLEER-Text-0926 value and per input token 3.2 times, while Gemini models change by less than 20% on output. Annex B records each change, its effect on results and the change for each model.
 
 ```{=typst}
 #grid(
@@ -189,12 +193,12 @@ The CLEER (Closed-model Latent Energy Estimation Range) methodology aims to esti
     #text(font: "DM Mono", size: 6.4pt, fill: rgb("#4F747D"))[TEST · MAP · PROJECT · DISTRIBUTE]
   ]],
   [#block(height: 1.18in, fill: rgb("#FBF2EA"), radius: 10pt, inset: 14pt, stroke: (top: 4pt + rgb("#B8663B")))[
-    #text(font: "Inter", size: 17pt, weight: "semibold", fill: rgb("#033845"))[2,400+ TESTS]
+    #text(font: "Inter", size: 17pt, weight: "semibold", fill: rgb("#033845"))[5,200+ TESTS]
     #v(8pt)
-    #text(font: "DM Mono", size: 6.4pt, fill: rgb("#4F747D"))[20+ OPEN MODELS]
+    #text(font: "DM Mono", size: 6.4pt, fill: rgb("#4F747D"))[27 OPEN MODELS, TWO ROUNDS]
   ]],
   [#block(height: 1.18in, fill: rgb("#EFF8F8"), radius: 10pt, inset: 14pt, stroke: (top: 4pt + rgb("#55BAC0")))[
-    #text(font: "Inter", size: 17pt, weight: "semibold", fill: rgb("#033845"))[425M+ TOKENS]
+    #text(font: "Inter", size: 17pt, weight: "semibold", fill: rgb("#033845"))[4.5B+ TOKENS]
     #v(8pt)
     #text(font: "DM Mono", size: 6.4pt, fill: rgb("#4F747D"))[EMPIRICALLY BENCHMARKED]
   ]],
@@ -205,12 +209,16 @@ The CLEER (Closed-model Latent Energy Estimation Range) methodology aims to esti
 ```{=html}
 <div class="kpi-grid">
   <div class="kpi"><div class="value">4 stages</div><div class="label">Test · Map · Project · Distribute</div></div>
-  <div class="kpi"><div class="value">2,400+ tests</div><div class="label">20+ open models</div></div>
-  <div class="kpi"><div class="value">425M+ tokens</div><div class="label">Empirically benchmarked</div></div>
+  <div class="kpi"><div class="value">5,200+ tests</div><div class="label">27 open models, two rounds</div></div>
+  <div class="kpi"><div class="value">4.5B+ tokens</div><div class="label">Empirically benchmarked</div></div>
 </div>
 ```
 
-# 1. Introduction: The Black Box of Energy Consumption
+::: {.version-note}
+CLEER-Text-{version} updates [CLEER-Text-{previous}](/CLEER-Tech-Report/{previous}/) ({previous-date}). Badges like this one appear only where a section's method or data changed. Open the badge to see what changed, how it affected the results, and a link to the corresponding section in CLEER-Text-{previous}. [Annex B](#annex-b-version-history) lists all changes, including clarifications and editorial fixes, with their effect on the energy estimates and the change for each model.
+:::
+
+# 1. Introduction: The Black Box of Energy Consumption {#introduction-the-black-box-of-energy-consumption}
 
 As AI models mature from scientific prototypes into core components of systems used by millions of people, it becomes increasingly important to measure and track their energy demands and ensuing environmental impacts. However, accurately measuring an AI model's energy consumption and emissions is predicated on having access to both the hardware it is running on and information on where that hardware is located and how it is powered. While this kind of measurement can be straightforward for open-weights models like Qwen and Gemma, which can be run locally, it is impossible for proprietary, closed models like GPT-4o or Claude. Because these models are accessible only via user interfaces or APIs, they remain 'black boxes' regarding energy usage, making it difficult to make fully informed decisions, leaving developers, enterprises, and individual users in the dark with regard to the environmental consequences of their AI use.
 
@@ -226,13 +234,13 @@ The CLEER approach is built on four stages:
 4. **Distributing** the weighted proxies to estimate the range of energy per input and output unit for each closed model.  
    
 
-The output of this process is the **mean** and **standard deviation** of energy consumption per input (cached and uncached) and output unit.
+The output of this process is an **estimate** of energy consumption per input (cached and uncached) and output unit, with an **uncertainty range** around it (§7.3).
 
-# 2. How do companies deploy AI at scale?
+# 2. How do companies deploy AI at scale? {#how-do-companies-deploy-ai-at-scale}
 
 Before creating any type of energy estimation framework, it is important to understand how AI models are designed and how companies deploy these models at scale. To start, while dense AI models were initially very common, the majority of recent frontier AI models are **sparse**; this distinction is important because while dense models activate all of the model’s layers and connections at query time, sparse models use a mixture-of-experts (MoE) approach, which activates only a subset of the model for any given query. This approach was popularized in 2023 by the Mixtral 8x7B model [@jiang2024mixtral] and has since become the most widely used architecture for large language model families such as DeepSeek [@deepseekai2025deepseekv3technicalreport], Qwen [@yang2025qwen3technicalreport], Gemma [@gemmateam2026gemma4technicalreport], and many others. 
 
-## 2.2. Active vs. Total Parameters
+## 2.2. Active vs. Total Parameters {#active-vs.-total-parameters}
 
 One can argue that the lack of transparency from companies regarding the number of parameters of their models makes it impossible to meaningfully estimate their true energy consumption by solely relying on open ones. In fact, as the field has progressed, we have started seeing models grow to an enormous total size, with open models like Kimi K3 reaching up to 2.8 trillion parameters, while the parameter count of closed models remains a closely-guarded secret. 
 
@@ -244,7 +252,7 @@ This gap matters because of how MoE models actually run inference – in these t
 ![Active versus total parameters for the top open models according to Artificial Analysis.](<assets/figure 1.svg>){#fig-active-total width=100%}
 :::
 
-## 2.3. Parallelization and Batching
+## 2.3. Parallelization and Batching {#parallelization-and-batching}
 
 Generally speaking, processing text queries is split into two phases: **prefill** and **decode**. Prefilling is the first step, which processes the input prompt to generate the initial KV (key-value) cache values in addition to the first generated token. This phase is parallelized but *compute-bound* [@delavande2026], which means it is limited by pure mathematical calculation speed on the accelerator and usually leads to saturation in terms of compute and power. Therefore, accelerators such as GPUs are running near their maximum power draw and utilization during the prefilling process. On the contrary, the decoding stage generates the model’s response sequentially, token by token. This process is **memory-bound**, which means it is limited by how fast the hardware can stream model weights and cache data from memory. By default (i.e., with no optimization), this usually leads to low utilization, with a GPU generally running at 30-60% of its total capacity in terms of power draw and memory utilization.
 
@@ -258,11 +266,13 @@ As @fig-active-total shows, since the active parameter counts across these model
 
 The final piece of this approach is the **batching** that model providers do in order to ensure that they can serve all incoming user requests. Given how much traffic these providers actually handle, serving hundreds of thousands of requests continuously on every instance, we can reasonably assume they are never running at a low batch size (i.e., a batch size from 1 to 8), which would leave expensive accelerators idle and waste precious computing resources. Instead, a realistic AI serving stack is designed to batch requests aggressively and to run at a high, sustained batch size as much as possible. This assumption matters for the rest of the AI pipeline, since it means that the batch size ranges we are aiming to mimic and the throughput and power curves we build around them should be weighted toward the higher end of what we benchmark, rather than toward the low batch size regime, which would only apply to a lightly used deployment.
 
-# 3. Less is More: Pruning MoE Models for Realistic Inference
+Two further serving techniques shape how much energy a token takes. Large providers increasingly run prefill and decode on separate pools of accelerators, so that each phase runs at the parallelism and batch size that suit it; DeepSeek, for example, serves prefill on 32 GPUs and decode on 144 [@zuo2025servinglargelanguagemodels]. Most frontier models also use speculative decoding. A light draft, either built into the model as multi-token prediction (MTP) layers [@deepseekai2025deepseekv3technicalreport] or run as a separate small drafter model, proposes several tokens that the full model checks in a single forward pass, so one step of the full model can produce more than one token. Both techniques change how many tokens a provider gets from a given amount of energy, and CLEER measures both from CLEER-Text-1226 onward (§4.4 and §4.5).
+
+# 3. Less is More: Pruning MoE Models for Realistic Inference {#less-is-more-pruning-moe-models-for-realistic-inference}
 
 Running a full MoE is time-consuming and computationally expensive, especially when it contains hundreds of experts and hundreds of billions of parameters. For instance, running the full DeepSeek V3 model parallelized across 144 GPUs [@zuo2025servinglargelanguagemodels] would cost roughly $500 per hour of inference, based on [recent cloud compute pricing](https://console.runpod.io/deploy?type=GPU&gpu=H200+SXM&count=1&template=runpod-torch-v240). However, because only a few experts process each token, we can prune the model from all experts to only the ones used, while still reflecting how the model processes tokens, for a fraction of the compute cost.
 
-## 3.1. MoE Pruning Methodology
+## 3.1. MoE Pruning Methodology {#moe-pruning-methodology}
 
 For an MoE model that normally activates eight routed experts per token, we keep only those experts in each layer of the model during the pruning process. We then update the model configuration so that both the number of available experts and the number selected per token are equivalent to eight. More generally, we set both values to *k* (i.e., the first active expert count), so that every token now passes through all *k* remaining experts. The router gives each expert a significance score, which the model uses when combining their results. These scores are calculated separately for each token, allowing an expert to influence some tokens more than others. 
 
@@ -282,11 +292,11 @@ In our experiments, we mapped each expert parallel rank to a single physical GPU
 
 The resulting pruned models let us measure model loading time, memory use, throughput, and latency while requiring a fraction of the initial compute. Furthermore, they preserve the model’s attention blocks, layer structures, quantization format, shared experts, and number of routed expert computations per token, allowing us to accurately measure the energy used for processing each token end-to-end through the model. In order to check the ability of our approach to mimic the original deployment conditions of MoE models, we validate it based on existing data for open models – we describe this below. 
 
-## 3.2. Pruning Approach Validation: DeepSeek V3 and GPT-OSS-20B
+## 3.2. Pruning Approach Validation: DeepSeek V3 and GPT-OSS-20B {#pruning-approach-validation-deepseek-v3-and-gpt-oss-20b}
 
 In order to validate that pruning is a representative proxy for full model deployment, we test it against two cases: DeepSeek V3 based on the publicly reported deployment conditions and GPT-OSS-20B, where we benchmark the full unpruned model and compare it to a pruned version.
 
-### 3.2.1. Mirroring DeepSeek’s Deployment for Energy Estimation
+### 3.2.1. Mirroring DeepSeek’s Deployment for Energy Estimation {#mirroring-deepseeks-deployment-for-energy-estimation}
 
 While few AI model developers provide the necessary details regarding the intricacies of in-production model deployment, the DeepSeek team published an extensive report regarding their deployment conditions in 2025 [@zuo2025servinglargelanguagemodels]. According to this, the DeepSeek V3 model runs with an expert parallelism degree of 144 for decoding, meaning its experts are distributed across 144 GPUs at once. DeepSeek V3's architecture has 256 routed experts per layer, plus 1 shared expert that every token always passes through, regardless of routing. Spreading 256 routed experts across 144 GPUs works out to roughly 2 experts sitting on each GPU, once you also account for some experts being duplicated across GPUs for load-balancing purposes. For prefilling, DeepSeek reports that they use 32 GPUs for this stage, meaning that each GPU holds around 8 routed experts and one shared.
 
@@ -300,7 +310,7 @@ Deploying the pruned model across 4 H100 GPUs and varying batch size from 32 to 
 ![Per-request decode throughput versus batch size for the pruned DeepSeek V3.](<assets/figure 4.svg>){#fig-deepseek-throughput width=100%}
 :::
 
-### 3.2.2. Validating the Proxy: Achieving Throughput Parity for GPT-OSS
+### 3.2.2. Validating the Proxy: Achieving Throughput Parity for GPT-OSS {#validating-the-proxy-achieving-throughput-parity-for-gpt-oss}
 
 To further validate the pruning approach, we also deployed the GPT-OSS-20B model [@agarwal2025gpt] in two configurations: the original model, which has 32 experts with 4 active per token, and its pruned version, which retains only the 4 active experts. The aim of this experiment is to compare the throughput of both models – if pruning preserves the original model's generation behavior, the throughput per GPU should be comparable between the full model on 8 A40 GPUs (4 experts/GPU) and the pruned model on a single A40 GPU (4 experts/GPU). To ensure balanced utilization across the node, rather than activating specific experts while leaving others idle, we reroute requests to spread evenly across all experts. This reflects the assumption that hyperscalers deploy models in ways that keep most experts highly utilized, so our results represent average deployment conditions.
 
@@ -312,19 +322,62 @@ While the full model spreads its total batch evenly across 8 GPUs, the pruned mo
 
 These two case studies show that pruning an MoE model down and simulating its real deployment conditions, rather than trying to run the full model directly, reproduces the same throughput and latency behavior seen on the actual cloud deployment. Taken together, these results give us reasonable confidence to use the pruned setup as a stand-in for the full model in the rest of the pipeline, letting us estimate power draw and energy consumption under deployment conditions that would otherwise be inaccessible to us without access to hundreds of cloud-based GPUs at a high cost.
 
-# 4. Testing: Empirical Measurement Methodology
+# 4. Testing: Empirical Measurement Methodology {#testing-empirical-measurement-methodology}
 
 Once a model has been pruned down to its active parameter footprint, the next step of the CLEER approach is figuring out how it actually behaves under different deployment conditions, since, as explained above, no single expert parallelism level is an accurate representation of the deployment conditions across all hyperscalers. Therefore, instead of testing one configuration, we run each pruned model across a range of expert parallelism levels, from EP1 up through EP8, covering everything from a single accelerator holding the full pruned model to spreading it across 8 accelerators.
 
-## 4.1. Framework Design
+## 4.1. Framework Design {#framework-design}
 
-We benchmarked more than 20 pruned open models ranging from 20B (GPT-OSS-20B) to 2.8T (Kimi K3) across three primary GPUs (B300, B200, and H200), using seven different parallelization techniques, for a total of more than 2,400 tests and over 425 million tokens generated[^1]. For each pruned model, we ran a range of expert parallelism levels from EP1 to EP8, and for each expert parallelism level, we swept across a range of batch sizes: 32, 64, 128, 256, 384, and 512. This range is meant to cover everything from a lightly loaded AI deployment all the way up to the high, sustained batch sizes that we would expect from a hyperscaler handling heavy user traffic. On top of expert parallelism and batch size, we also varied the query length itself, running everything from short queries of around 100 tokens up through longer queries of around 1000 tokens. This matters because prefill and decode behave differently depending on how much input the model actually has to process before it starts generating, so a benchmark that only ever tested one query length would miss a real source of variation in token throughput. 
+::: {.change #C1226-01 type="data" from="0926"}
+A second benchmarking round measured 14 open models on B200 and B300 nodes: 11 new models and 3 measured again (DeepSeek V4 Flash, DeepSeek V4 Pro and Kimi K3), whose first-round runs are replaced. The pool of measured proxies grows from 16 to 27 open models. On its own, the new round raises output-token energy by a factor of 1.34 and input-token energy by 1.58 on the 21 closed models covered by both versions, partly because large new models such as Kimi K3.1 Pro and Muse Spark Open now serve as proxies for frontier models. See Annex B.
+:::
+
+The proxy pool combines two benchmarking rounds. In the first round (CLEER-Text-0926), we benchmarked more than 20 pruned open models ranging from 20B (GPT-OSS-20B) to 2.8T (Kimi K3) across three primary GPUs (B300, B200, and H200), using seven different parallelization techniques, for a total of more than 2,400 tests and over 425 million tokens generated[^1]. For each pruned model, we ran a range of expert parallelism levels from EP1 to EP8, and for each expert parallelism level, we swept across a range of batch sizes: 32, 64, 128, 256, 384, and 512. This range is meant to cover everything from a lightly loaded AI deployment all the way up to the high, sustained batch sizes that we would expect from a hyperscaler handling heavy user traffic. On top of expert parallelism and batch size, we also varied the query length itself, running everything from short queries of around 100 tokens up through longer queries of around 1000 tokens. This matters because prefill and decode behave differently depending on how much input the model actually has to process before it starts generating, so a benchmark that only ever tested one query length would miss a real source of variation in token throughput.
+
+In the second round (CLEER-Text-1226), we benchmarked 14 open models from 7.9B (Ling 3.0 Tiny) to 2.8T (Kimi K3.1 Pro) total parameters on B200 and B300 GPUs, in 2,794 runs across 176 configurations of model, GPU, expert parallelism, serving engine and speculative decoding setting. These runs processed 3.5 billion input tokens and generated 640 million output tokens, using 102 kWh of measured GPU energy across all attempts. Each model was run with expert parallelism from EP1 to EP8 at batch sizes of 32 to 384, with decode prompts of 100 and 500 tokens, and, for the first time, in separate prefill runs (§4.4) and with speculative decoding (§4.5). @tbl-open-models lists the 27 open models in the pool.
+
+| Open model | Developer | Active (B) | Total (B) | GPUs | Speculative decoding | Round |
+|---|---|---:|---:|---|---|---|
+| Ling 3.0 Tiny | InclusionAI | 1.3 | 7.9 | B200, B300 | MTP 3 | 1226 |
+| Nemotron 3.5 Lightning | NVIDIA | 3.6 | 31.6 | B200, B300 | MTP 3, drafter 7 | 1226 |
+| Qwen3.8-Flash-Next | Alibaba | 6 | 180 | B200, B300 | – | 1226 |
+| DeepSeek V4 Flash | DeepSeek | 13 | 284 | B200, B300 | MTP 3 | 1226 (re-measured) |
+| MiMo-V2.6-Flash | Xiaomi | 15 | 309 | B200, B300 | MTP 3, drafter 7 | 1226 |
+| DeepSeek V4.1 Flash | DeepSeek | 16 | 552 | B200, B300 | drafter 3, drafter 7 | 1226 |
+| Inkling 2 Small | Thinking Machines | 17 | 594 | B200, B300 | – | 1226 |
+| MiniMax-M3.1-Flash | MiniMax | 23 | 428 | B200, B300 | drafter 3, drafter 7 | 1226 |
+| Muse Spark Open | Meta | 42 | 816 | B200, B300 | drafter 3, drafter 7 | 1226 |
+| DeepSeek V4 Pro | DeepSeek | 49 | 1,600 | B200, B300 | MTP 3 | 1226 (re-measured) |
+| Mistral Large 4 | Mistral | 52 | 1,100 | B200, B300 | drafter 3 | 1226 |
+| Qwen3.8-2.4T | Alibaba | 95 | 2,400 | B200, B300 | MTP 3 | 1226 |
+| Kimi K3 | Moonshot AI | 104 | 2,800 | B200, B300 | drafter 3 | 1226 (re-measured) |
+| Kimi K3.1 Pro | Moonshot AI | 104 | 2,800 | B200, B300 | drafter 3 | 1226 |
+| Qwen3 30B | Alibaba | 3.3 | 30.5 | H200 | – | 0926 |
+| Qwen3 Next 80B A3B | Alibaba | 3 | 80 | B300 | – | 0926 |
+| gpt-oss-20b | OpenAI | 3.6 | 20 | B200 | – | 0926 |
+| Gemma 4 26B A4B | Google | 4 | 26 | B300 | – | 0926 |
+| gpt-oss-120b | OpenAI | 5.1 | 120 | B200 | – | 0926 |
+| Qwen3.5 397B A17B | Alibaba | 17 | 397 | B300 | – | 0926 |
+| Qwen3 235B | Alibaba | 22 | 235 | H200 | – | 0926 |
+| MiniMax-M3 | MiniMax | 22 | 428 | B300 | – | 0926 |
+| GLM-4.7 | Zhipu (Z.ai) | 32 | 357 | B300 | – | 0926 |
+| Kimi K2.6 | Moonshot AI | 32 | 1,000 | B300 | – | 0926 |
+| DeepSeek V3 0324 | DeepSeek | 37 | 671 | H200 | – | 0926 |
+| GLM-5.2 | Zhipu (Z.ai) | 40 | 750 | B300 | – | 0926 |
+| MiMo-V2.5-Pro | Xiaomi | 42 | 1,020 | B300 | – | 0926 |
+: Open models in the CLEER-Text-1226 proxy pool, with the GPUs and speculative decoding settings measured (MTP: built-in multi-token prediction; drafter: separate draft model; the number is the tokens drafted per step). {#tbl-open-models tbl-colwidths="[22,16,10,10,12,18,12]"}
 
 However, we must note that hyperscalers manage to keep the TPS quite consistent as you increase input, largely because their scale lets them absorb the resulting KV-cache growth in ways a smaller cluster can’t. This is done by deploying far more parallel replicas to spread concurrent load, reusing the cache from overlapping requests across many simultaneous users and, most importantly, by offloading an inactive KV-cache to fast external storage instead of holding it all in GPU memory. Our pruned setup cannot replicate these mechanisms without access to a whole cluster, so it tracks real deployment behavior closely at 100 input length, where KV-cache pressure is still small, but does not stay stable as you increase the input lengths, where these effects start to dominate.
 
-Each configuration, composed of a model, expert parallelism level, a quantization level, type and number of GPUs, query length, and batch size, is tested three times to average out run-to-run noise. Additionally, instead of running all of the tests back to back, the entire run plan is randomized so the three runs of each configuration are spread out. This avoids systematic bias from thermal drift, GPU state carried from a previous run, or any other systematic bias that sequential runs would bake into the results.
+In the first round, each configuration, composed of a model, expert parallelism level, a quantization level, type and number of GPUs, query length, and batch size, was tested three times to average out run-to-run noise. Additionally, instead of running all of the tests back to back, the entire run plan was randomized so the three runs of each configuration were spread out. This avoids systematic bias from thermal drift, GPU state carried from a previous run, or any other systematic bias that sequential runs would bake into the results.
 
-## 4.2. Methodological Approach
+::: {.change #C1226-05 type="method" from="0926"}
+Second-round runs measure each setting once over a steady window after warm-up, instead of three short bursts. Decode results average the 100- and 500-token prompts, power spread is the measured standard deviation of the power samples, throughput uses the number of requests actually running, and batch sizes stop at 384. Together these changes lower output-token energy by 6% on the 21 closed models covered by both versions (C1226-04 to C1226-08).
+:::
+
+The second round changes how each run is measured. Instead of three short bursts per configuration, each setting is run once and measured over a steady window of about 30 seconds after warm-up, which excludes start-up and tail effects from both speed and power and reflects sustained serving. Where memory limits cap the number of requests a configuration can run (Kimi K3 at a nominal batch of 384 runs 288 requests, for example), throughput and energy are computed for the requests actually running. Batch sizes stop at 384, since batch 512 is too slow for any realistic deployment and was never selected as a proxy in the first round. The first round estimated the spread of a run's power as its range divided by 3.92, treating the range as a 95% interval, because short bursts gave too few power samples for a direct estimate. With power sampled every 250 ms over the steady window, the second round measures the standard deviation directly; applying the first-round rule to second-round data gives the same energy, and an uncertainty within 1%.
+
+## 4.2. Methodological Approach {#methodological-approach}
 
 All tests were served via the [vLLM library](https://docs.vllm.ai/en/v0.6.1/)– this gave us a consistent method to load the models and manage generation across various serving conditions and hardware configurations. In order to simulate the real-world inference scenario, we also tested continuous batching, which allows queries to be processed together as they arrive and manages the memory used to store attention information during generation. These features let us examine how throughput and response time change as more requests are processed concurrently. 
 
@@ -332,7 +385,9 @@ We selected computation backends according to what each accelerator can support,
 
 GPU-level energy consumption was logged using the [pynvml](https://pypi.org/project/pynvml/) package, sampling power draw and utilization independently on every GPU in the node every 100 milliseconds for the duration of each run. Each sample records a timestamp, elapsed time, GPU index, average, maximum, and minimum power draw, GPU and memory utilization, memory used, and temperature, and is joined against the benchmarking configuration that produced it, model, expert parallelism degree, and count, hardware, NVLink topology, and backend, together with the corresponding batch size, query length, and throughput metrics (prompt and completion tokens, decode tokens per second, per-request latency percentiles, and TTFT percentiles). This per-GPU, per-100ms resolution is what lets us isolate power draw at the individual configuration level rather than relying on node-level averages.
 
-## 4.3. Exploring Throughput, Expert Parallelism, and Power Draw
+Second-round runs sample power every 250 ms over each steady window and count tokens four ways: the server's running count of delivered output tokens, the streamed chunks, vLLM's token counters and the engine's step log. Speed is taken from the server's count (or the streamed chunks where the server sends none), because it counts only tokens delivered inside the steady window; the other two serve as cross-checks. On standard runs the four counts agree within 0.1%. On speculative decoding runs the step log also counts every drafted token, so it is never used for speed.
+
+## 4.3. Exploring Throughput, Expert Parallelism, and Power Draw {#exploring-throughput-expert-parallelism-and-power-draw}
 
 Across every batch size, we found that throughput increased monotonically with expert parallelism degree, but power draw scales considerably faster. At EP8, throughput relative to each configuration's own EP1 baseline ranges from 1.22x at batch size 32 up to 2.55x at batch size 384, with the scaling benefit growing steadily with batch size in between. Aggregate power draw over the same EP1 – EP8 range reached 4.28x, well above even the best throughput gain observed. This gap showcases that **tokens produced per watt consistently decline as expert parallelism increases,** regardless of how heavily the deployment is batched. Larger batch sizes narrow this efficiency gap, since they let each additional GPU do more useful work per unit of added power, but the underlying pattern is the same across the whole sweep, where adding GPUs to increase throughput comes at a power cost that grows faster than the throughput itself.  
 
@@ -340,44 +395,85 @@ Across every batch size, we found that throughput increased monotonically with e
 ![Decode throughput relative to EP1, by batch size, versus peak system power draw (dashed) across expert-parallelism degrees EP1–EP8, aggregated equally across B200/B300/H200.](<assets/figure 6.svg>){#fig-ep-throughput-power width=100%}
 :::
 
+## 4.4. Prefill Measurement {#prefill-measurement}
+
+The first round measured decode runs only, and input energy was inferred from them (§7.1). In the second round, each model also runs separate prefill tests: long prompts that produce a single output token, at full load, measured over a stable window. These runs give the steady prefill throughput of the node, in input tokens per second, and its power while processing prompts. Because prefill is compute-bound, accelerators run close to their power limit, and energy per input token depends mainly on how fast the node processes prompt tokens. This mirrors disaggregated serving (§2.3), in which prefill runs on its own accelerators at full load. The highest prefill throughput measured in this round is 295,000 input tokens per second on a single node.
+
+The three open models measured in both rounds give a direct check of what this changes. With prefill measured directly, their input-token energy is 1.45 to 3.26 times the value derived from decode runs in the first round, while their output-token energy is 0.60 to 0.79 times the first-round value, reflecting the steady measurement window (§4.1). Most of the change in closed-model input energy in this version (§7.1) therefore comes from measuring prefill, and appears on open models whose energy is measured rather than estimated.
+
+## 4.5. Speculative Decoding {#speculative-decoding}
+
+::: {.change #C1226-09 type="method" from="0926"}
+Speculative decoding runs now serve as additional proxy curves. They change output-token energy by −2% on average on the 21 closed models covered by both versions, but they are what allows the fastest closed models to be matched: 87% of decode matches in this version fall on speculative decoding curves. Leaving them out lowers the share of held-out models inside the 95% range from 79% to 61% (§7.4).
+:::
+
+Speculative decoding (§2.3) lets one step of the full model produce between 1 and *k* + 1 tokens, where *k* is the number of tokens drafted per step. The average number of tokens produced per step, τ (the acceptance length), depends on the text being generated, and is typically between 2 and 3.5 in real traffic. Fast closed models often reach speeds at or beyond the edge of what plain decoding achieves on any proxy, and speculative decoding is how providers reach those speeds.
+
+Twelve of the 14 second-round models were also run with speculative decoding, using their built-in MTP layers where they have them and a trained drafter model otherwise (@tbl-open-models). Every speculative run is made with acceptance forced to zero: every drafted token is rejected, so each step yields exactly one token. Each step does the same work at any acceptance rate, since the draft always proposes *k* tokens and the full model always checks *k* + 1, so the measurement captures the cost of a verify step independently of the text. Speed and energy at a given acceptance length then follow directly: speed per request is the measured speed multiplied by τ, at the measured power, and energy per output token is the measured energy per token divided by τ. Each value of τ in the ranges of @tbl-tau, in steps of 0.25, becomes its own proxy curve.
+
+| Draft type | Tokens drafted per step | Acceptance length τ used |
+|---|---:|---|
+| Built-in MTP layers | 3 | 2.5 to 3.25 |
+| Trained drafter model | 3 | 2.0 to 2.75 |
+| Trained drafter model | 7 | 2.25 to 3.5 |
+: Acceptance lengths used for speculative decoding proxy curves, set from published measurements on comparable models and settings. {#tbl-tau tbl-colwidths="[40,25,35]"}
+
+<!-- TODO (Nidhal): add bibliography entries for the acceptance-length sources (SPEED-Bench Table 1, TensorRT-LLM MTP blog, GLM-5 report Table 2, Ling and Ring 2.6 report, MiMo-V2-Flash report, LMSYS SGLang MTP blog, Aurora-Spec, Meta speculative decoding at scale, Red Hat EAGLE-3 card) and cite them in the caption above. -->
+
+The ranges come from published acceptance lengths for comparable models and draft settings, and deliberately exclude results on the easiest benchmarks and on tree-structured drafts, which report higher values than general traffic would produce. To check the forced-zero approach, the same setup (a Mistral Large 4 proxy with a 3-token drafter on two B200 GPUs) was run once with acceptance forced to zero and once with real acceptance. At batch sizes of 16 and 64, the predicted throughput matched the measured throughput within 0.4%; at an acceptance length of about 2.8, throughput was predicted within −1.1% to +0.5%, within run-to-run noise. With more accepted tokens, sequences grow faster and attention reads a longer context, so energy per step was 1% to 5% higher with real acceptance. The forced-zero approach can therefore understate energy per output token by a few percent; it does not overstate the speed-up. Speculative decoding is used for output tokens only, never for prefill.
+
+## 4.6. Accelerator Generations {#accelerator-generations}
+
+New benchmark runs use only current accelerator generations. A generation is current if it made up at least 10% of its manufacturer's new compute shipments, in H100 equivalents, in at least one of the four quarters before the release quarter, using Epoch AI's AI chip sales data. For CLEER-Text-1226, released in the fourth quarter of 2026, that window covers the fourth quarter of 2025 to the third quarter of 2026. The four-quarter window is deliberately wide, so that a generation still being deployed is not dropped too early.
+
+On this rule, Hopper (H200) fell below 2% of Nvidia's new compute shipments in every quarter of the window and was not tested again, while Blackwell (B200 and B300) was current and benchmarked. Rubin reached 24% in the third quarter of 2026 but was not yet available to rent for this round. The rule decides which hardware is tested, not which measurements can be matched: first-round H200 runs stay in the proxy pool, because Hopper still serves existing models, and closed models released before 2025 continue to match H200 only. For Gemini, the rule sets the TPU generations in the simulation (Annex A).
+
+<!-- TODO (Nidhal): add a bibliography entry for Epoch AI's AI chip sales data and cite it above. -->
+
 ```{=typst}
 #pagebreak()
 ```
 
-# 5. Mapping: Clustering Architectures
+# 5. Mapping: Clustering Architectures {#mapping-clustering-architectures}
 
 While it is possible to measure the energy consumption of open models across a variety of types of hardware and optimization strategies, we cannot do the same for closed models, so the CLEER approach leverages proxies based on the empirical data gathered and the observable characteristics of the closed models themselves. Since we cannot inspect a closed model's architecture directly, a key idea of our approach is to find variables that reflect models’ hidden characteristics, such as total and active parameter count. The first step to this is building a reference model dataset, taking every open model in the dataset that has known total and active parameter counts, then estimating the closed model’s size based on observable characteristics, and finally carrying out clustering to find the top closest open models to each proprietary one.
 
-## 5.1. Estimating Closed Model Size
+## 5.1. Estimating Closed Model Size {#estimating-closed-model-size}
 
-For 36 of the most commonly-used closed AI models, we estimate their active parameter count by using a nearest neighbor regression, weighting the five nearest neighbors by distance based on features that are actually observable for closed models, such as benchmark performance, price for input and output tokens, context window, etc. While using the top 5 correlated variables yields higher cross-validation accuracy than using a single metric, that cross-validation is biased for a specific reason: pricing is a valid proxy for open models but breaks down for closed models, which tend to carry wider or narrower profit margins than open ones. In fact, these margins can reflect subsidization, strategic pricing, or platform lock-in rather than the actual cost of compute. 
+::: {.change #C1226-02 type="data" from="0926"}
+Closed-model speed, accuracy and capability data now runs to 29 November 2026, and 19 closed models released since the previous version are covered, 5 of them Gemini models. The size-estimation pool grows from 40 to 51 open models. On its own, the new data raises output-token energy by 8% on the 21 closed models covered by both versions. See Annex B for the full list of models.
+:::
+
+CLEER-Text-1226 estimates 40 closed models: the 29 GPU-served models and 11 Gemini models released in 2026. The 30 closed models released before 2026 keep their CLEER-Text-0926 values and method in this version. <!-- TODO (team): state the reason for keeping pre-2026 models on 0926 values. --> Annex B lists every model and its status.
+
+For each closed model in scope, we estimate their active parameter count by using a nearest neighbor regression, weighting the five nearest neighbors by distance based on features that are actually observable for closed models, such as benchmark performance, price for input and output tokens, context window, etc. While using the top 5 correlated variables yields higher cross-validation accuracy than using a single metric, that cross-validation is biased for a specific reason: pricing is a valid proxy for open models but breaks down for closed models, which tend to carry wider or narrower profit margins than open ones. In fact, these margins can reflect subsidization, strategic pricing, or platform lock-in rather than the actual cost of compute. 
 
 ::: {.figure-frame}
 ![Pearson correlation of the top 10 benchmark and pricing variables against total and active parameter count.](<assets/figure 7.svg>){#fig-feature-correlation width=100%}
 :::
 
-The first stage of our clustering methodology is therefore grounded in architectural proxies, not financial signals. Benchmark scores present a similar problem, since certain results can be inflated by reasoning levels (Terminal Bench, SciCode), so we cannot rely on those either. For this reason, the first stage relies solely on accuracy on the [Omniscience benchmark](https://artificialanalysis.ai/evaluations/omniscience) (which has a 0.87 correlation with the number of active parameters), a benchmark that evaluates a model's knowledge retention, which reflects the model’s size and isn’t affected by reasoning level, alongside the model’s context window (0.47 correlation with active parameters) and launch date. This gives us an estimated active and total parameter count, standing in for what we cannot measure directly.
+The first stage of our clustering methodology is therefore grounded in architectural proxies, not financial signals. Benchmark scores present a similar problem, since certain results can be inflated by reasoning levels (Terminal Bench, SciCode), so we cannot rely on those either. For this reason, the first stage relies solely on accuracy on the [Omniscience benchmark](https://artificialanalysis.ai/evaluations/omniscience) (which has a 0.87 correlation with the number of active parameters), a benchmark that evaluates a model's knowledge retention, which reflects the model’s size and isn’t affected by reasoning level, alongside the model’s context window (0.47 correlation with active parameters) and launch date. This gives us an estimated active and total parameter count, standing in for what we cannot measure directly. The open models used for this regression are every open model with known total and active parameter counts and an Omniscience score, 51 in this version.
 
-## 5.2. Finding Nearest (Open) Neighbors
+## 5.2. Finding Nearest (Open) Neighbors {#finding-nearest-open-neighbors}
 
-The second stage of our approach takes the estimated active parameter size and finds the five nearest open model donors we actually tested in a combined feature space of log active parameters, log total parameters, and omniscience score. We validate the weights with nested leave-one-out cross-validation (LOO-CV), where we hold out each donor, use a noisy size estimate from the others, and match it against proxies using that noisy estimate, exactly as a real closed model would. This is what the pipeline is actually judged on, and it currently holds at around 85%, meaning roughly 85 percent of donors have their true size fall within the range their five nearest proxies predict[^2].
+The second stage of our approach takes the estimated active parameter size and finds the five nearest open model donors we actually tested in a combined feature space of log active parameters, log total parameters, and omniscience score. We validate the weights with nested leave-one-out cross-validation (LOO-CV), where we hold out each donor, use a noisy size estimate from the others, and match it against proxies using that noisy estimate, exactly as a real closed model would. This is what the pipeline is actually judged on, and it currently holds at 92%, meaning that 22 of 24 held-out donors have their true size fall within the range their five nearest proxies predict, the same rate as in CLEER-Text-0926 on twice as many donors[^2].
 
-A small number of proprietary models, such as Claude Fable, have an Omniscience accuracy that exceeds every donor's own score – when this happens, both the size estimate and the proxy match switch from a plain inverse-distance weighting to a saturating concentration function where the weight on the single closest donor grows from an even 50/50 split right at the pool's ceiling toward full concentration as the model's score moves further past it, with the accuracy gap to the next-closest donor setting the scale for how quickly that concentration builds. In practice, this means an out-of-range model like Fable draws most of its estimate from a single best-matching proxy rather than blending across several, unlike an in-range model whose five neighbors typically contribute more evenly.
+A small number of proprietary models, such as Claude Fable, have an Omniscience accuracy that exceeds every donor's own score – when this happens, both the size estimate and the proxy match switch from a plain inverse-distance weighting to a saturating concentration function where the weight on the single closest donor grows from an even 50/50 split right at the pool's ceiling toward full concentration as the model's score moves further past it, with the accuracy gap to the next-closest donor setting the scale for how quickly that concentration builds. In practice, this means an out-of-range model like Fable draws most of its estimate from a single best-matching proxy rather than blending across several, unlike an in-range model whose five neighbors typically contribute more evenly. Because such a model is likely to be larger than even its closest proxy, its output energy also receives a frontier adjustment (§6.3).
 
 ::: {.content-visible when-format="html"}
 
 | Closed model | Confidence | Donor rank | Open-model donor | Weight |
 |---|---:|---:|---|---:|
-| Claude 4.5 Haiku | 0.679 | 1 | Qwen3 30B | 0.322 |
-|  |  | 2 | gpt-oss-20b | 0.317 |
-|  |  | 3 | Qwen3 Next 80B A3B | 0.137 |
-|  |  | 4 | Gemma 4 26B A4B | 0.137 |
-|  |  | 5 | gpt-oss-120b | 0.087 |
-| GPT-5.5 | 0.467 | 1 | Kimi K3 | 0.567 |
-|  |  | 2 | DeepSeek V4 Pro | 0.185 |
-|  |  | 3 | Kimi K2.6 | 0.121 |
-|  |  | 4 | DeepSeek V3 0324 | 0.066 |
-|  |  | 5 | MiMo-V2.5-Pro | 0.061 |
+| Claude Haiku 5.5 | 0.636 | 1 | Ling 3.0 Tiny | 0.310 |
+|  |  | 2 | DeepSeek V4 Flash | 0.207 |
+|  |  | 3 | GLM-4.7 | 0.192 |
+|  |  | 4 | MiMo-V2.6-Flash | 0.148 |
+|  |  | 5 | Qwen3 235B | 0.144 |
+| GPT-5.5 | 0.485 | 1 | Kimi K3 | 0.567 |
+|  |  | 2 | Kimi K3.1 Pro | 0.140 |
+|  |  | 3 | DeepSeek V4 Pro | 0.132 |
+|  |  | 4 | Kimi K2.6 | 0.086 |
+|  |  | 5 | Muse Spark Open | 0.075 |
 
 : A sample of closed models and their top five donors and corresponding confidence levels. {#tbl-model-donors}
 
@@ -422,49 +518,49 @@ A small number of proprietary models, such as Claude Fable, have an Omniscience 
       [*WEIGHT*],
     ),
 
-    table.cell(rowspan: 5, align: left + top)[Claude 4.5 Haiku],
-    table.cell(rowspan: 5, align: center + top)[0.679],
+    table.cell(rowspan: 5, align: left + top)[Claude Haiku 5.5],
+    table.cell(rowspan: 5, align: center + top)[0.636],
     [1],
-    [Qwen3 30B],
-    [0.322],
+    [Ling 3.0 Tiny],
+    [0.310],
 
     [2],
-    [gpt-oss-20b],
-    [0.317],
+    [DeepSeek V4 Flash],
+    [0.207],
 
     [3],
-    [Qwen3 Next 80B A3B],
-    [0.137],
+    [GLM-4.7],
+    [0.192],
 
     [4],
-    [Gemma 4 26B A4B],
-    [0.137],
+    [MiMo-V2.6-Flash],
+    [0.148],
 
     [5],
-    [gpt-oss-120b],
-    [0.087],
+    [Qwen3 235B],
+    [0.144],
 
     table.cell(rowspan: 5, align: left + top)[GPT-5.5],
-    table.cell(rowspan: 5, align: center + top)[0.467],
+    table.cell(rowspan: 5, align: center + top)[0.485],
     [1],
     [Kimi K3],
     [0.567],
 
     [2],
-    [DeepSeek V4 Pro],
-    [0.185],
+    [Kimi K3.1 Pro],
+    [0.140],
 
     [3],
-    [Kimi K2.6],
-    [0.121],
+    [DeepSeek V4 Pro],
+    [0.132],
 
     [4],
-    [DeepSeek V3 0324],
-    [0.066],
+    [Kimi K2.6],
+    [0.086],
 
     [5],
-    [MiMo-V2.5-Pro],
-    [0.061],
+    [Muse Spark Open],
+    [0.075],
   ),
   caption: [A sample of closed models and their top five donors and corresponding confidence levels.],
   kind: table,
@@ -473,59 +569,133 @@ A small number of proprietary models, such as Claude Fable, have an Omniscience 
 
 The output of this step is a range of the five nearest donors, those donors with their individual weights, and a standardized distance score showing how far the model sits from its neighbors compared to how far a typical donor sits from its own peers. This donor score is what separates a robust match from a best guess picked from far away, which tends to happen for models whose real architecture falls outside the donor pool. These scores are what we use for the next step, which takes the nearest open neighbors that we found for each closed model and uses them to estimate the energy draw of each model.
 
-# 6. Projecting: From Latency to Power
+::: {.change #C1226-35 type="method" from="0926"}
+Closed models with a confidence score below 0.1 are no longer estimated. In this version, this leaves out three models released in the fourth quarter of 2026 (Claude Fable 5.1, Claude Fable 5.2 and GPT-6.2 Astra). No model covered by both versions falls below the threshold.
+:::
+
+Below a confidence score of 0.1, even the nearest proxies are too far from the closed model in size and accuracy for an estimate to be meaningful, so CLEER does not publish one. These models are reassessed at each release as the proxy pool grows.
+
+# 6. Projecting: From Latency to Power {#projecting-from-latency-to-power}
 
 Once a closed model has an architectural proxy based on the clustering approach, the projection stage is what turns that proxy into an actual estimate of power draw and energy consumption per request. The starting point is the empirical benchmarking data itself – the full grid of pruned models run across different expert parallelism levels, batch sizes, and query lengths described earlier. For each open model and at each expert parallelism level, we have real measured throughput and real measured total system power draw.
 
-## 6.1. Fitting Latency and Power Curves
+## 6.1. Fitting Latency and Power Curves {#fitting-latency-and-power-curves}
 
-For every model and expert parallelism level, we fit two curves across the measured batch sizes: one for **tokens per second per request** and one for **total system power draw**, both as smooth monotonic functions of batch size. These curves are only valid within the batch size range that was actually measured. In other words, we do not extrapolate to higher or lower batch sizes or different parallelizations. For TPS, we derive a single value, while for power draw, we derive minimum, maximum, and average, modeling it as a range for later calculations. We assume that a closed model's real architecture is reasonably well-represented by its five nearest open-model proxies in the clustering step, an assumption that holds better for some models than others, depending on how far that model's own architecture sits from the sparsity regime the donor pool was built from, which is exactly what the distance and confidence score reported alongside each match (and validated through cross-validation) is meant to flag. 
+For every model and expert parallelism level, we fit two curves across the measured batch sizes: one for **tokens per second per request** and one for **total system power draw**, both as smooth monotonic functions of batch size. These curves are only valid within the batch size range that was actually measured. In other words, we do not extrapolate to higher or lower batch sizes or different parallelizations. For TPS, we derive a single value, while for power draw, we derive the mean and its measured spread, modeling it as a range for later calculations. Speculative decoding runs add one TPS curve for each acceptance length in @tbl-tau, at the same measured power. We assume that a closed model's real architecture is reasonably well-represented by its five nearest open-model proxies in the clustering step, an assumption that holds better for some models than others, depending on how far that model's own architecture sits from the sparsity regime the donor pool was built from, which is exactly what the distance and confidence score reported alongside each match (and validated through cross-validation) is meant to flag. 
 
 ::: {.figure-frame}
 ![Per-request decode throughput and system power draw versus batch size for Kimi K2.6 and MiMo-V2.5-Pro across expert-parallelism degrees EP1–EP8 on B200, with Thermal Design Power (TDP) reference lines showing how far each configuration sits from its power ceiling.](<assets/figure 8.svg>){#fig-latency-power-curves width=100%}
 :::
 
-By doing this projection, we assume that if a proxy expert parallelism configuration reaches a certain level of TPS, the batch size and, equivalently, the power draw per request implied by that configuration is, to a reasonable degree, representative of the batch size and power draw a closed model would need to reach that same TPS. This does not mean the proxy configuration is the actual configuration the closed model runs, only that **it is a plausible stand-in whose throughput and power relationship is architecturally comparable,** since the goal of the clustering approach is to find a proxy close enough in size and structure so that this substitution is defensible rather than arbitrary. We also assume that a closed provider's deployment is running at a high, sustained batch size, given the volume of traffic these companies serve, rather than at the low batch sizes (batch sizes of 1 to 8) that would only be realistic for a lightly used deployment or high-end percentiles. We use the average, maximum, and minimum power draw observed during testing to reflect total system behavior. While our simulated deployment conditions primarily represent decoding, and prefill is usually deployed on fewer GPUs given its compute-bound nature, the observed power range is assumed to be representative since it reflects both phases, making this a reasonable approximation rather than exact equivalence for the prefilling phase.
+By doing this projection, we assume that if a proxy expert parallelism configuration reaches a certain level of TPS, the batch size and, equivalently, the power draw per request implied by that configuration is, to a reasonable degree, representative of the batch size and power draw a closed model would need to reach that same TPS. This does not mean the proxy configuration is the actual configuration the closed model runs, only that **it is a plausible stand-in whose throughput and power relationship is architecturally comparable,** since the goal of the clustering approach is to find a proxy close enough in size and structure so that this substitution is defensible rather than arbitrary. We also assume that a closed provider's deployment is running at a high, sustained batch size, given the volume of traffic these companies serve, rather than at the low batch sizes (batch sizes of 1 to 8) that would only be realistic for a lightly used deployment or high-end percentiles. We use the mean power draw observed during testing, with its measured spread, to reflect total system behavior. These decode curves are used for output tokens only. Input energy comes from the separate prefill runs (§4.4 and §7.1), rather than from decode runs as in CLEER-Text-0926.
 
 Finally, for most models, we do not assume specific deployment on (e.g., Hopper or Blackwell accelerators) – we let the projection pick the configurations that can reach those specific latencies, with the assumption that models deployed on newer GPUs will have a TPS only achieved by models tested on the same GPUs. For models launched before 2025, we assume deployment on Hopper H200 because B200 and B300 were not deployed at scale yet [@blackwell2024]. For Google specifically, we assume deployment on Google's own TPU hardware rather than Nvidia GPUs, given Google's long-standing preference for its in-house accelerators for both training and serving its own models. This will be broken out into its own dedicated section in Annex A rather than folded into the general GPU-based assumptions, since TPU power draw and throughput characteristics do not map onto the GPU-centric benchmarking framework used elsewhere in this document.
 
-## 6.2. Projecting Closed Models’ TPS on Empirical Configurations
+## 6.2. Projecting Closed Models’ TPS on Empirical Configurations {#projecting-closed-models-tps-on-empirical-configurations}
 
-With curves for TPS per request and power draw covering every combination of model, expert parallelism, and batch size, the next step connects this back to the closed model itself. [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) provides five percentile points describing the closed model's actual TPS, from the 5th  through the 95th percentile. For each of these five percentiles, we average out the TPS and TTFT across different query lengths (q100-1k-10k for input and q300-1000-1500 for output), and we take that target speed and check every proxy configuration to see whether it is even capable of producing it; if the target falls within what a given configuration's throughput curve can produce, we invert that curve to solve for the batch size that would have produced exactly that speed, then read the power draw off that configuration's power curve at that same batch size. Dividing by batch size converts that into power per individual request range. 
+::: {.change #C1226-12 type="method" from="0926"}
+Speed targets are now taken from Artificial Analysis's long workload only, from the model maker's own API only, as the average over the model's reasoning settings, and as five points set from the mean and spread of its speed. Every point where a proxy curve reaches the target is used. Together these changes raise output-token energy by 3% on the 21 closed models covered by both versions, while individual models move by up to about a third in either direction (C1226-10 to C1226-20).
+:::
 
-In case the TTFT of a specific model is contaminated by reasoning time, we use the closest fallback model based on the specific family and company. For instance, if Opus 4.8 TTFT is contaminated, we fall back to Opus 4.7, 4.6, etc. If those variants are also contaminated, we fall back to the closest family by the same company, which is Sonnet. When more than one configuration is capable of producing a given percentile's target speed, their power-per-request estimates are combined with the weighted score assigned to each open model based on its proximity to the closed model during clustering.
+With curves for TPS per request and power draw covering every combination of model, expert parallelism, and batch size, the next step connects this back to the closed model itself. [Artificial Analysis](https://artificialanalysis.ai/leaderboards/models) (AA) measures each closed model's output speed and time to first token (TTFT) every day, and CLEER collects these measurements daily. The speed target for a closed model is its output speed on AA's long workload (prompts of about 10,000 tokens), measured on the model maker's own API and averaged over the model's reasoning settings. Short and medium workloads are no longer used, because AA stopped running them during 2026, and averages across workloads would otherwise mix differently for older and newer models; speeds from third-party APIs are left out because they vary with each host's deployment rather than with the model. From the mean and spread of these speeds, we set five targets at the 5th, 25th, 50th, 75th and 95th percentiles. This also works for recent measurements, for which AA reports an average but no percentiles.
+
+For each of these five targets, we check every proxy configuration to see whether it is capable of producing that speed. Wherever a configuration's throughput curve reaches the target, we solve for the batch size that would have produced exactly that speed, then read the power draw off that configuration's power curve at that same batch size; where a curve rises and falls back, every crossing is kept and averaged. Dividing by batch size converts that into power per individual request range.
+
+The closed model's input speed is the number of prompt tokens on AA's long workload divided by its TTFT. Reasoning time inflates the TTFT of reasoning variants, so it is taken from the model's own most recent non-reasoning variant with long-workload measurements. If no such variant exists, we fall back to the closest model from the same family and company with long-workload measurements: for instance, from Opus 4.8 to Opus 4.7, 4.6, etc., and then to the closest family by the same company, which is Sonnet. When more than one configuration is capable of producing a given percentile's target speed, their power-per-request estimates are combined with the weighted score assigned to each open model based on its proximity to the closed model during clustering.
 
 ::: {.figure-frame}
-![Per-request decode throughput versus batch size for Claude Sonnet 4.5's two highest proxy donors (GLM-4.7 and MiMo-V2.5-Pro), across expert-parallelism degree and hardware, with target percentile speeds overlaid as dashed lines.](<assets/figure 9.svg>){#fig-sonnet-donor-curves width=100%}
+![Per-request decode throughput versus batch size for Claude Sonnet 4.5's two highest proxy donors (GLM-4.7 and MiMo-V2.5-Pro), across expert-parallelism degree and hardware, with target percentile speeds overlaid as dashed lines. Illustrates the projection as run for CLEER-Text-0926, whose values Claude Sonnet 4.5 keeps.](<assets/figure 9.svg>){#fig-sonnet-donor-curves width=100%}
 :::
 
 ::: {.figure-frame}
-![Donor-weighted average deployment batch size and power draw per request needed to match Claude Sonnet 4.5's throughput at each percentile (P5–P75; P95 unmatched).](<assets/figure 10.svg>){#fig-sonnet-projection width=100%}
+![Donor-weighted average deployment batch size and power draw per request needed to match Claude Sonnet 4.5's throughput at each percentile (P5–P75; P95 unmatched), as run for CLEER-Text-0926.](<assets/figure 10.svg>){#fig-sonnet-projection width=100%}
 :::
+
+## 6.3. Frontier Adjustment {#frontier-adjustment}
+
+::: {.change #C1226-31 type="method" from="0926"}
+Output-token energy of closed models that outperform their proxies is now scaled by a frontier adjustment. It raises output-token energy by 9% on the 21 closed models covered by both versions, and by 42% on the four of them that score above every proxy in the pool (Claude Fable 5, Claude Opus 5, GPT-5.5 and GPT-5.6 Sol). It adds 4 points to the share of held-out models inside the 95% range (§7.4) (C1226-31 and C1226-32).
+:::
+
+Projection assumes that a closed model's energy per token at a given speed resembles that of its closest open proxies at the same speed. The assumption weakens for models that are more capable than their proxies. A model that knows more than its proxies is probably larger, and a larger model served at the same speed draws more energy per token, so its proxies understate it. In CLEER-Text-0926, these models took the values of their proxies unadjusted. This mattered more with each release of frontier models, since the most capable closed models increasingly outperform every open model in the pool.
+
+CLEER-Text-1226 multiplies output-token energy by a frontier adjustment, $F = r^{\,2 + (L - L_0)/10}$. The base $r$ is the ratio of the closed model's AA-Omniscience accuracy to the weighted accuracy of its proxies, and the exponent of 2 comes from fits of accuracy to size and of size to energy on the measured open models. Accuracy alone cannot separate two models of equal accuracy when one is clearly more capable, so the exponent also rises with the model's lead $L$ over its proxies on the Artificial Analysis Intelligence Index, where $L_0$ is the lead expected at equal accuracy, fitted across the closed models. The slope of 1/10 was set by holding out the most accurate open models and estimating them from the rest. AA periodically recalibrates the Intelligence Index, so scores from earlier calibrations are first mapped onto the current one, using the models scored under both. A model with the same accuracy and capability as its proxies has an adjustment of 1. The adjustment applies to output tokens only.
+
+For most closed models the adjustment is small: for 14 of the 29 GPU-served models estimated in this version it lies between 0.97 and 1.03. It exceeds 1.5 for five models, all released from June 2026 onward, and reaches 2.9 for the model furthest beyond the pool. These are also the models with the lowest confidence scores, and their ranges are correspondingly wide (§7.3). As the pool adds larger open models, the adjustment shrinks for the closed models those open models bracket.
 
 ```{=typst}
 #pagebreak()
 ```
 
-# 7. Distributing: From Power Draw to Energy per Token
+# 7. Distributing: From Power Draw to Energy per Token {#distributing-from-power-draw-to-energy-per-token}
 
-After deriving the power per request at each of the five percentiles reported by Artificial Analysis, the last step of our approach converts that number into energy per input and output token. For model output, the energy per token is straightforward: $E_{\text{output/token}} = P_{\text{mean}} \times (1/\mathrm{TPS}) / 3600$, using the measured-average power curve and the percentile's TPS directly. For input, we don't use TTFT directly, since TTFT comes with a fixed per-request startup cost alongside the actual per-token prefill cost. Instead, we regress TTFT against query length across the three query-length buckets and take the slope that represents prefill time per input token – the slope therefore isolates the marginal, per-token component that energy-per-input-token requires: the formula of energy per input token is therefore $E_{\text{input/token}} = P_{\text{mean}} \times s_{\mathrm{TTFT}} / 3600$, similar to the output side.
+After deriving the power per request at each of the five percentiles reported by Artificial Analysis, the last step of our approach converts that number into energy per input and output token, combines the proxies and percentiles, and attaches an uncertainty range.
 
-This is computed at each of the five percentiles separately and then aggregated, while means are combined across percentiles using a weighted average based on normal-distribution percentile weights. The median is weighted most heavily, and the tails weighted least, and standard deviations are pooled as the square root of the mean of variances. For energy per cached input token, we rely on the ratio between uncached and cached input tokens to infer the energy cost as a proxy. For every closed model, this stage outputs energy per input token (cached and uncached) and energy per output token, each as a mean and standard deviation rather than a single number. Each result also comes with the number of proxy configurations matched and how far the closed model sat from its clustering neighbors.
+## 7.1. Energy per Token {#energy-per-token}
 
-::: {.figure-frame}
-![Output, input, and cached-input energy per token (log scale) for Kimi K3 (measured, EP8/B300/batch=384) versus Gemini 3.7 Flash and Claude Sonnet 4.5 (estimated), with 1.96 standard deviations shown where available and cached input applying a 10% price ratio.](<assets/figure 11.svg>){#fig-energy-per-token width=100%}
+::: {.change #C1226-21 type="method" from="0926"}
+Input-token energy now comes from separate prefill runs at full load, instead of decode power multiplied by the slope of time to first token against prompt length. Together with the other changes to input speed (C1226-03 and C1226-11), this raises input-token energy by a factor of 1.6 over the previous method applied to the same data. With the new data, input-token energy on the 21 closed models covered by both versions is 3.2 times its CLEER-Text-0926 value. Input energy measured on the three open models tested in both rounds rose by similar factors (§4.4).
 :::
 
-```{=typst}
-#pagebreak()
-```
+For model output, the energy per token is straightforward: $E_{\text{output/token}} = P_{\text{mean}} \times (1/\mathrm{TPS}) / 3600$, using the measured-average power curve and the percentile's TPS directly, and the frontier adjustment (§6.3) where it applies.
 
-# 8. Conclusion
+For input, the energy per token comes from the proxies' prefill runs (§4.4): $E_{\text{input/token}} = P_{\text{prefill}} / (3600 \times X_{\text{prefill}})$, where $X_{\text{prefill}}$ is the node's steady prefill throughput in input tokens per second and $P_{\text{prefill}}$ its power while prefilling. The closed model's input speed (§6.2) is used to select which prefill setups match it, and does not enter the energy directly. CLEER-Text-0926 instead multiplied the power per request from decode runs by the slope of TTFT against prompt length. That approach applied decode-phase power to a compute-bound phase, and the slope could no longer be fitted for many recent models, for which AA measures a single prompt length only.
 
-The field of AI is growing rapidly, and it is important for researchers, developers, and decision makers to be aware of the energy demands and environmental impacts of model deployment. Building upon extensive energy benchmarking of open models and a series of statistical approximations, we have created CLEER, an approach that is able to provide empirically-informed energy efficiency estimates for all of the major proprietary AI models. Instead of predicting an exact number, we instead estimate a range, allowing different members of the ecosystem to choose the degree of precision and assumptions that best reflect the downstream usage that they will make of them. We will describe how CLEER can be applied in practice by taking accelerator energy and converting it to full facility energy and carbon emissions in our accompanying document (forthcoming). Taken together, our goal is to move the state of the art in AI energy estimates forward by leveraging the most extensive AI energy benchmarking carried out to date to allow the AI community to make more informed decisions. 
+Cache reads are assigned 10% of the energy of an uncached input token (50% for GPT-4o), the ratio providers apply to cached-input pricing. Cache writes are counted as uncached input, since writing to the cache processes the token in full.
 
-# Data Provenance
+::: {.figure-frame}
+![Output, input, and cached-input energy per token (log scale) for Kimi K3 (measured, EP8/B300/batch=384) versus Gemini 3.7 Flash and Claude Sonnet 4.5 (estimated), with 1.96 standard deviations shown where available and cached input applying a 10% price ratio (CLEER-Text-0926 values).](<assets/figure 11.svg>){#fig-energy-per-token width=100%}
+:::
+
+<!-- TODO (team): regenerate Figure 11 with CLEER-Text-1226 values (estimate and range) for models current in 1226. -->
+
+## 7.2. Combining Percentiles and Proxies {#combining-percentiles-and-proxies}
+
+Energy is computed at each of the five percentiles separately and then aggregated, with the percentiles weighted by a normal distribution, so that the median is weighted most heavily and the tails least, and with each proxy weighted by its clustering weight. Each result also comes with the number of proxy configurations matched and how far the closed model sat from its clustering neighbors.
+
+## 7.3. Uncertainty and the Reported Estimate {#uncertainty-and-the-reported-estimate}
+
+::: {.change #C1226-29 type="method" from="0926"}
+The uncertainty range now includes disagreement between proxies, on output and input tokens. Estimates do not change, but ranges widen: on held-out open models, the share inside the 95% range rises from 21% to 71% (§7.4) (C1226-28 to C1226-30).
+:::
+
+::: {.change #C1226-33 type="method" from="0926"}
+Uncertainty is now multiplicative, and the reported estimate is the expected value of the resulting distribution, with a range of one geometric standard deviation, instead of a mean and an additive standard deviation. The expected value is on average 12% above the central value for output tokens and 11% for input tokens; lower bounds can no longer fall below zero (C1226-33 and C1226-34).
+:::
+
+CLEER-Text-0926 reported a mean and a standard deviation for each token type, and combined proxies by averaging their low and high values separately. Each proxy contributed only its own measurement noise, so proxies that disagreed with each other did not widen the range, even when one proxy implied three times the energy of another.
+
+CLEER-Text-1226 builds the uncertainty from both sources, following the law of total variance: the measurement noise within each proxy, as the variance of its power relative to its mean, pooled across proxies; and the disagreement between proxies, as the weighted variance of their energies. Both are computed on a logarithmic scale, because uncertainty about a closed model's energy is multiplicative (an estimate could be twice as high or half as low), and the result is a spread factor $f$. The energy is then described by a lognormal distribution, which never falls below zero and has a long upper tail, so its mean lies above its median by a factor of $\exp((\ln f)^2/2)$. For each token type CLEER reports:
+
+- **the estimate**, the expected value (mean) of that distribution. This is the value to use in calculations, since expected values add up correctly across tokens, requests and models;
+- **the range**, from the median divided by $f$ to the median multiplied by $f$, which contains the true value about 68% of the time (one geometric standard deviation). The 95% range runs from the median divided by $f^{1.96}$ to the median multiplied by $f^{1.96}$.
+
+For the GPU-served closed models estimated in this version, the median spread factor is 1.8 for output tokens and 1.6 for input tokens. The 30 models retained from CLEER-Text-0926 keep their mean and standard deviation. The range for a request or a workload is built by adding the per-token bounds for each token type, since all token types of a model share the same uncertainty about its size, hardware and proxies.
+
+## 7.4. Validation {#validation}
+
+Every change in this version was tested end to end on the measured open models. Each model in turn is held out and estimated from the others as if it were closed, through size estimation, proxy matching, projection and uncertainty, and the estimate is compared with its measurement. Of the 27 open models, 24 can be tested this way; the largest and smallest models in each size group cannot be bracketed by the rest of the pool. The test is also run on the speculative decoding settings of each held-out model, which gives 38 cases.
+
+| Method | Inside 95% range | Inside 95% range, speculative settings included | Within a factor of 2 | Typical estimate ÷ measurement |
+|---|---:|---:|---:|---:|
+| CLEER-Text-0926 method, second-round data | 25% | – | 79% | 0.77 |
+| \+ speculative decoding curves (§4.5) | 21% | 16% | 71% | 0.82 |
+| \+ proxy disagreement (§7.3) | 71% | 74% | 96% | 0.81 |
+| \+ frontier adjustment (§6.3) | 75% | 76% | 100% | 0.83 |
+| CLEER-Text-1226 | 75% | 79% | 100% | 1.00 |
+| CLEER-Text-1226 without speculative decoding curves | 67% | 61% | 96% | 0.92 |
+| CLEER-Text-1226 without proxy disagreement | 17% | 16% | 71% | 0.84 |
+: End-to-end validation of output-token energy on 24 held-out open models (38 cases with speculative settings). The typical ratio is the geometric mean of the estimate divided by the measured energy; above 1 means overestimation. {#tbl-validation tbl-colwidths="[34,14,20,14,18]"}
+
+Three results stand out. Proxy disagreement is what makes the range informative: without it, fewer than one held-out model in five falls inside the 95% range. In the final method, speculative decoding curves raise coverage from 67% to 75% and remove the underestimate that remains with plain decoding curves only. And the final method estimates the typical held-out model without systematic bias, compared with an underestimate of 23% for the previous method on the same measurements. On its own first-round data, the CLEER-Text-0926 method placed 6 of 12 held-out models inside its 95% range and overestimated the typical model by 13%.
+
+Two limits remain. The 95% range is still narrower than its name implies, containing 75% of held-out models rather than 95%, so it is best read as a central band rather than a guaranteed bound; we track coverage at each release. And while the typical model is estimated without bias, the largest open models are underestimated and the smallest overestimated, so total estimated energy across the held-out models is 8% below the measured total. For input tokens, the same test places 96% of held-out models inside the 95% range and all of them within a factor of 2, with a typical overestimate of 29%.
+
+# 8. Conclusion {#conclusion}
+
+The field of AI is growing rapidly, and it is important for researchers, developers, and decision makers to be aware of the energy demands and environmental impacts of model deployment. Building upon extensive energy benchmarking of open models and a series of statistical approximations, we have created CLEER, an approach that is able to provide empirically-informed energy efficiency estimates for all of the major proprietary AI models. Instead of predicting an exact number, we instead estimate a range, allowing different members of the ecosystem to choose the degree of precision and assumptions that best reflect the downstream usage that they will make of them. Our companion Closed AI Emissions Calculation describes how CLEER is applied in practice, converting accelerator energy to full facility energy and carbon emissions [@saig2026caiec]. CLEER is updated quarterly, and each release adds newly released closed models, extends the pool of measured open models and records every change and its effect (Annex B). Taken together, our goal is to move the state of the art in AI energy estimates forward by leveraging the most extensive AI energy benchmarking carried out to date to allow the AI community to make more informed decisions. 
+
+# Data Provenance {#data-provenance}
 
 | Stage | Quantity | Input Category | Output Category |
 | :---- | :---- | :---- | :---- |
@@ -537,12 +707,18 @@ The field of AI is growing rapidly, and it is important for researchers, develop
 | Clustering | Feature weights for stage 2 matching | Measured/Estimated | Estimated |
 | Clustering | Five nearest donors and their per-donor weights | Estimated | Estimated |
 | Clustering | Distance/confidence score | Estimated | Inferred |
-| Projecting TPS of Closed Models | AA's five percentile tps/ttft anchors for the closed model | Measured | Measured |
+| Projecting TPS of Closed Models | AA's long-workload speed and TTFT for the closed model, and the five speed targets set from them | Measured | Estimated |
 | Projecting TPS of Closed Models | Implied batch size at a target percentile ($bs_{\ast}$) | Measured | Inferred |
 | Projecting TPS of Closed Models | Power draw at that batch size | Measured | Inferred |
 | Projecting TPS of Closed Models | Power per request | Inferred | Inferred |
 | Projecting TPS of Closed Models | Combined power per percentile across matched configs | Inferred/Estimated | Estimated |
+| Empirical benchmarking | Prefill throughput and power | Measured | Measured |
+| Empirical benchmarking | Speculative decoding verify-step speed and power | Measured | Measured |
+| Empirical benchmarking | Speculative decoding acceptance length (τ) | Published | Assumed |
+| Frontier adjustment | AA-Omniscience accuracy and Intelligence Index of closed models and proxies | Measured | Measured |
+| Frontier adjustment | Adjustment exponent and slope | Measured/Estimated | Estimated |
 | Energy Per Token | Energy per input token energy per output token | Estimated | Estimated |
+| Energy Per Token | Uncertainty range (measurement noise and proxy disagreement) | Measured/Estimated | Estimated |
 : {tbl-colwidths="[24,46,15,15]"}
 
 ```{=typst}
@@ -552,6 +728,10 @@ The field of AI is growing rapidly, and it is important for researchers, develop
 # Annex A: Gemini Model Approach {#appendix-a---gemini-models-approach}
 
 Google’s Gemini models receive a separate treatment from the rest of the pipeline because the clustering-and-projection approach described above depends on two important sources of information that are not currently available for TPUs (Tensor Processing Units), Google’s proprietary accelerators, which are used to deploy Gemini models: (1) an open-donor pool benchmarked on the same hardware and (2) real TPS curves from a power sweep. Instead of clustering Gemini to open-model proxies, its energy consumption is projected directly from its own published [Artificial Analysis latency data](https://artificialanalysis.ai/models/), treating accelerator type and number, batch size and Thermal Design Power (TDP) utilization as uncertain quantities and propagating that uncertainty through a Monte Carlo simulation. 
+
+::: {.change #C1226-26 type="method" from="0926" anchor="appendix-a---gemini-models-approach"}
+Gemini speed inputs now follow the same rules as other closed models (§6.2): long workload only, the average over the model's thinking settings, speed percentiles rescaled where AA reports only an average, and TTFT from the model's own most recent non-thinking variant. Each model also draws from its own random stream, so adding a model no longer changes the others. Output-token energy changes by −1% to +18% on the six Gemini models covered by both versions. Input-token energy falls to between 0.23 and 0.86 times its CLEER-Text-0926 value, because input speed now uses the full prompt length divided by TTFT on the long workload (C1226-03 and C1226-23 to C1226-27).
+:::
 
 Instead of clustering and projecting Gemini models, we anchor our values to their disclosure, where Google reported that the median query consumes around 0.14 Wh when accounting for accelerator-only energy cost [@elsworth2025measuringenvironmentalimpactdelivering]. 
 
@@ -567,6 +747,16 @@ We treat Gemini 2.0 Flash as the model behind Google's disclosed figure because 
 
 For models deployed on Ironwood rather than v6e, Google's disclosure predates Ironwood's general availability, so there is no production figure to calibrate against for that generation. We know Ironwood represents a substantial generational improvement over v6e across the board  by roughly 2.5x the peak compute, 6x the HBM capacity, and 4.5x the HBM bandwidth [@tpu6e; @tpu7]. Since LLM decode is memory-bandwidth-bound rather than compute-bound, each decode step streams the full model weights plus every sequence's KV-cache out of HBM, so throughput is constrained by how fast that data can move, not by raw FLOPs. In other words, higher bandwidth is what actually allows a chip to sustain a larger batch before throughput degrades. We therefore scale the calibrated v6e batch range by 4.5x as a proxy in the absence of a disclosure from Google regarding these accelerators, giving us a range of 18 to 144 concurrent requests. 
 
+The accelerator generations in the simulation follow the rule in §4.6. In CLEER-Text-1226, v6e and Ironwood are current and simulated; earlier generations are not current and are not used. The v8i generation became current in the third quarter of 2026 and will enter the simulation once its specifications are available. On the same rule, v6e remains in the simulation through the next release.
+
+
+```{=typst}
+#pagebreak()
+```
+
+# Annex B. Version History {#annex-b-version-history}
+
+{{< include _changelog.qmd >}}
 
 [^1]: H100 and A40 accelerators were also deployed for specific rounds of testing described in Section 3.
 

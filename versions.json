@@ -1,9 +1,19 @@
 {
   "report": "CLEER Technical Report",
   "series": "CLEER-Text",
-  "latest": "0926",
+  "latest": "1226",
   "concept_doi": "10.5281/zenodo.24439483",
   "versions": [
+    {
+      "code": "1226",
+      "id": "CLEER-Text-1226",
+      "date": "2026-12-18",
+      "url": "/CLEER-Tech-Report/1226/",
+      "pdf": "/CLEER-Tech-Report/1226/CLEER-Text-1226.pdf",
+      "doi": null,
+      "changelog": "/CLEER-Tech-Report/1226/#b.2-changes-in-cleer-text-1226",
+      "cleer_factor_release": "1226"
+    },
     {
       "code": "0926",
       "id": "CLEER-Text-0926",

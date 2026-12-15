@@ -12,10 +12,10 @@
   "license": "cc-by-4.0",
   "keywords": ["AI", "energy", "LLM inference", "closed models", "accelerators", "CLEER"],
   "related_identifiers": [
-    {"identifier": "https://reports.sustainableaigroup.com/CLEER-Tech-Report/0926/", "relation": "isIdenticalTo", "resource_type": "publication-report"},
+    {"identifier": "https://reports.sustainableaigroup.com/CLEER-Tech-Report/1226/", "relation": "isIdenticalTo", "resource_type": "publication-report"},
     {"identifier": "10.5281/zenodo.24438874", "relation": "isSupplementedBy", "resource_type": "publication-report"}
   ],
-  "version": "CLEER-Text-0926",
-  "publication_date": "2026-09-29",
+  "version": "CLEER-Text-1226",
+  "publication_date": "2026-12-18",
   "language": "eng"
 }
