@@ -108,7 +108,7 @@ format:
 
 #place(top + left, dx: 0.58in, dy: 4.8in)[
   #block(width: 6.90in)[
-    #set par(leading: 0.72em)
+    #set par(leading: 0.72em, justify: false)
     #text(font: "Source Serif 4", size: 21pt, hyphenate: false, fill: rgb("#242424"))[
       {{< meta report.subtitle >}}
     ]
