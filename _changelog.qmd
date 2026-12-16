@@ -4,8 +4,7 @@ Change IDs: CMMYY-NN. Types: Method, Data, Clarification, Editorial.
 Method and Data changes also get a ::: {.change} block where they occur in the text.
 IDs C1226-01 to C1226-35 match the pipeline changelog (CLEER-Text-Pipeline, CLEER-Text-1226/CHANGELOG.md).
 C1226-24 was withdrawn before release; C1226-22 (cache read/write clarification) is internal and not listed. C1226-37 onward are report-only changes.
-Effects: geometric mean of new ÷ previous per-token energy on the 21 closed models in both versions,
-applied in table order, plus the reference workload in B.3. No per-token values in this file.
+Change records carry no per-change effects; the combined effect of the release is in B.3. No per-token values in this file.
 -->
 
 ## B.1 Compatibility With CLEER Factor Releases {#b.1-compatibility-with-cleer-factor-releases}
@@ -13,7 +12,7 @@ applied in table order, plus the reference workload in B.3. No per-token values 
 Each version of this report describes one release of CLEER per-token accelerator energy factors, and is used with the matching version of the Closed AI Emissions Calculation.
 
 | Report version | Published | CLEER factor release | Calculation version | Method changes | Status |
-|---|---|---|---|---|---|
+|---|---|---|---|---|
 | CLEER-Text-1226 | 21 December 2026 | 1226 | CAIEC-1226 | Yes (B.2) | Latest |
 | CLEER-Text-0926 | 29 September 2026 | 0926 | CAIEC-0926 | Initial release | Superseded |
 : Report versions and the CLEER factor releases they describe. {#tbl-version-compatibility tbl-colwidths="[18,16,16,16,18,16]"}
@@ -22,25 +21,25 @@ Each version of this report describes one release of CLEER per-token accelerator
 
 Method changes: input energy from measured prefill (C1226-21); speculative decoding proxy curves (C1226-09); proxy disagreement in the uncertainty range (C1226-29); multiplicative uncertainty, with the expected value as the estimate (C1226-33); a frontier adjustment for models more capable than their proxies (C1226-31); a minimum confidence threshold (C1226-35); and changes with smaller effects to the testing protocol, speed targets and Gemini inputs.
 
-Effects are measured as the geometric mean of the ratio of new to previous per-token energy, on the 21 closed models launched in 2026 and covered by both versions. Changes are applied in the order of the table, so each effect is measured on top of the changes above it. C1226-36 adds two models launched in December 2025, which brings the models covered by both versions to 23. Input-token effects of the changes before C1226-21 are reported with C1226-21, since that change replaces the earlier input calculation. Gaps in the numbering are internal changes, such as code corrections and clarifications of existing rules, that do not change any published value.
+Gaps in the numbering are internal changes, such as code corrections and clarifications of existing rules, that do not change any published value.
 
-| ID | Section | Type | Trigger | Change | Effect on results |
-|---|---|---|---|---|---|
-| C1226-01 | §4.1, §4.4, §4.5 | Data | Second benchmarking round | 14 open models measured on B200 and B300 (11 new, 3 measured again); 11 open models added to the proxy pool | Output ×1.34; input ×1.58 |
-| C1226-02 | §5.1, §6.2 | Data | Artificial Analysis data to 29 November 2026 | 21 closed models released since CLEER-Text-0926 added; size-estimation pool 40 → 51 open models | Output ×1.08; input ×1.29 |
-| C1226-03 | §6.2, §7.1, Annex A | Method | Artificial Analysis stopped its short and medium workloads | Input speed is the long-workload prompt length divided by TTFT, replacing the slope of TTFT against prompt length | GPU-served: with C1226-21. Gemini: input ×0.23 to ×0.86 by model, with C1226-13 |
-| C1226-04 to C1226-08 | §4.1 | Method | Second benchmarking round | Steady-state measurement window; power spread from measured standard deviation; decode at 100- and 500-token prompts; requests actually running; batch sizes up to 384 | Output ×0.94; uncertainty within 1% |
-| C1226-09 | §4.5, §6.1 | Method | Second benchmarking round | Speculative decoding runs, with acceptance forced to zero and scaled by published acceptance lengths, added as proxy curves | Output ×0.98; 87% of decode matches use these curves |
-| C1226-10 to C1226-20 | §5.1, §5.2, §6.2 | Method | Changes in Artificial Analysis data; internal code review | Model name spellings merged; maker's own API only; long workload only; AA average where percentiles are missing; no per-model speed cap; average over reasoning settings; TTFT source; five targets from mean and spread; every curve crossing matched; size-pool and sibling-accuracy housekeeping | Output ×1.03 combined; individual models up to about a third in either direction |
-| C1226-21 | §4.4, §7.1 | Method | Second benchmarking round | Input energy from separate prefill runs at full load | Input ×1.60, combined with C1226-03 to C1226-20 |
-| C1226-23, C1226-25 to C1226-27 | Annex A | Method | Internal code review; changes in Artificial Analysis data | Gemini speed inputs follow §6.2; one random stream per model | Output ×1.01; Gemini models −5% to +6% individually |
-| C1226-28 to C1226-30 | §7.3 | Method | Leave-one-out validation | Proxy noise pooled as variances; disagreement between proxies added to output and input ranges | Estimates unchanged; ranges wider |
-| C1226-31, C1226-32 | §6.3 | Method | Leave-one-out validation | Frontier adjustment on output energy, from AA-Omniscience accuracy and Intelligence Index lead over the proxies | Output ×1.09; ×1.42 on the 4 models above the pool |
-| C1226-33, C1226-34 | §7.3 | Method | Leave-one-out validation; internal review | Multiplicative (lognormal) uncertainty; the estimate is the expected value; range of one geometric standard deviation | Central values unchanged; estimate ×1.12 output and ×1.11 input relative to the central value |
-| C1226-35 | §5.2 | Method | Leave-one-out validation | Closed models with confidence below 0.05 are not estimated; Low confidence label below 0.30 | None on the models in both versions; 1 newer model not estimated, 4 labeled Low confidence |
-| C1226-36 | §5.1 | Method | Internal review | Closed models are re-estimated for 12 months after launch, counted by release month; older models keep their last published values | GPT-5.2 and Gemini 3 Flash (December 2025) re-estimated; other models' output energy changes by at most 2%, through the frontier adjustment |
-| C1226-37 | §4.1, §5.2, §7.3, §8, figure captions | Editorial | Internal review | CLEER-Text-0926 reported clustering accuracy of about 85%, a figure from an earlier draft; the CLEER-Text-0926 value was 92% (11 of 12), and is 92% on 24 donors in this version. First-round model count stated as 21 configurations. Ranges for requests built from per-token bounds stated. Sample donor table, link to the Closed AI Emissions Calculation and figure captions updated | None |
-: Changes in CLEER-Text-1226. {#tbl-changes-1226 tbl-colwidths="[11,11,9,17,30,22]"}
+| ID | Section | Type | Trigger | Change |
+|---|---|---|---|---|
+| C1226-01 | §4.1, §4.4, §4.5 | Data | Second benchmarking round | 14 open models measured on B200 and B300 (11 new, 3 measured again); 11 open models added to the proxy pool |
+| C1226-02 | §5.1, §6.2 | Data | Artificial Analysis data to 29 November 2026 | 21 closed models released since CLEER-Text-0926 added; size-estimation pool 40 → 51 open models |
+| C1226-03 | §6.2, §7.1, Annex A | Method | Artificial Analysis stopped its short and medium workloads | Input speed is the long-workload prompt length divided by TTFT, replacing the slope of TTFT against prompt length |
+| C1226-04 to C1226-08 | §4.1 | Method | Second benchmarking round | Steady-state measurement window; power spread from measured standard deviation; decode at 100- and 500-token prompts; requests actually running; batch sizes up to 384 |
+| C1226-09 | §4.5, §6.1 | Method | Second benchmarking round | Speculative decoding runs, with acceptance forced to zero and scaled by published acceptance lengths, added as proxy curves |
+| C1226-10 to C1226-20 | §5.1, §5.2, §6.2 | Method | Changes in Artificial Analysis data; internal code review | Model name spellings merged; maker's own API only; long workload only; AA average where percentiles are missing; no per-model speed cap; average over reasoning settings; TTFT source; five targets from mean and spread; every curve crossing matched; size-pool and sibling-accuracy housekeeping |
+| C1226-21 | §4.4, §7.1 | Method | Second benchmarking round | Input energy from separate prefill runs at full load |
+| C1226-23, C1226-25 to C1226-27 | Annex A | Method | Internal code review; changes in Artificial Analysis data | Gemini speed inputs follow §6.2; one random stream per model |
+| C1226-28 to C1226-30 | §7.3 | Method | Leave-one-out validation | Proxy noise pooled as variances; disagreement between proxies added to output and input ranges |
+| C1226-31, C1226-32 | §6.3 | Method | Leave-one-out validation | Frontier adjustment on output energy, from AA-Omniscience accuracy and Intelligence Index lead over the proxies |
+| C1226-33, C1226-34 | §7.3 | Method | Leave-one-out validation; internal review | Multiplicative (lognormal) uncertainty; the estimate is the expected value; range of one geometric standard deviation |
+| C1226-35 | §5.2 | Method | Leave-one-out validation | Closed models with confidence below 0.05 are not estimated; Low confidence label below 0.30 |
+| C1226-36 | §5.1 | Method | Internal review | Closed models are re-estimated for 12 months after launch, counted by release month; older models keep their last published values; GPT-5.2 and Gemini 3 Flash (December 2025) are re-estimated |
+| C1226-37 | §4.1, §5.2, §7.3, §8, figure captions | Editorial | Internal review | CLEER-Text-0926 reported clustering accuracy of about 85%, a figure from an earlier draft; the CLEER-Text-0926 value was 92% (11 of 12), and is 92% on 24 donors in this version. First-round model count stated as 21 configurations. Ranges for requests built from per-token bounds stated. Sample donor table, link to the Closed AI Emissions Calculation and figure captions updated |
+: Changes in CLEER-Text-1226. {#tbl-changes-1226 tbl-colwidths="[12,12,10,20,46]"}
 
 A line-by-line comparison of the two versions of this report is available at <https://github.com/sustainableaigroup/CLEER-Tech-Report/compare/CLEER-Text-0926...CLEER-Text-1226>.
 

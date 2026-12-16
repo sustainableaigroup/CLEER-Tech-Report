@@ -402,7 +402,7 @@ The three open models measured in both rounds show what this changes on measured
 ## 4.5. Speculative Decoding {#speculative-decoding}
 
 ::: {.change #C1226-09 type="method" from="0926"}
-Speculative decoding runs now serve as additional proxy curves. They barely change output energy, lowering it by 2% on average across the 21 closed models compared when they were added. What they change is how fast a model can be matched: for large frontier models, our proxy curves reach 83 tokens per second per request without speculative decoding and 218 with it. They now make up 87% of decode matches. When tested against energy measured with and without speculative decoding, leaving these curves out lowers the share of cases inside our 95% range from 79% to 61% (§7.4).
+Speculative decoding runs now serve as additional proxy curves. They barely change output energy, lowering it by 2% on average across the 21 closed models compared when they were added. What they change is how fast a model can be matched: they reach the speeds of the fastest closed models, which plain decoding curves cannot, and now make up 87% of decode matches. When tested against energy measured with and without speculative decoding, leaving these curves out lowers the share of cases inside our 95% range from 79% to 61% (§7.4).
 :::
 
 Speculative decoding (§2.3) lets one step of the full model produce between 1 and *k* + 1 tokens, where *k* is the number of tokens drafted per step. The average number of tokens produced per step, τ (the acceptance length), depends on the text being generated, and is typically between 2 and 3.5 in real traffic. Fast closed models often reach speeds at or beyond the edge of what plain decoding achieves on any proxy, and speculative decoding is how providers reach those speeds.
@@ -616,14 +616,14 @@ The closed model's input speed is the number of prompt tokens on AA's long workl
 ## 6.3. Frontier Adjustment {#frontier-adjustment}
 
 ::: {.change #C1226-31 type="method" from="0926"}
-Output-token energy of closed models that outperform their proxies is now scaled by a frontier adjustment. It raises output-token energy by 9% on the 21 closed models from 2026 covered by both versions, and by 42% on the four of them that score above every proxy in the pool (Claude Fable 5, Claude Opus 5, GPT-5.5 and GPT-5.6 Sol). Without it, 71% of held-out models would fall inside the 95% range, rather than 75% (§7.4) (C1226-31 and C1226-32).
+Output-token energy of closed models that outperform their proxies is now scaled by a frontier adjustment (C1226-31 and C1226-32).
 :::
 
 Projection assumes that a closed model's energy per token at a given speed resembles that of its closest open proxies at the same speed. The assumption weakens for models that are more capable than their proxies. A model that knows more than its proxies is probably larger, and a larger model served at the same speed draws more energy per token, so its proxies understate it. In CLEER-Text-0926, these models took the values of their proxies unadjusted. The gap grew with each release, as the most capable closed models moved further ahead of every open model in the pool.
 
 CLEER-Text-1226 multiplies output-token energy by a frontier adjustment, $F = r^{\,2 + (L - L_0)/10}$. The base $r$ is the ratio of the closed model's AA-Omniscience accuracy to the weighted accuracy of its proxies, and the exponent of 2 comes from fits of accuracy to size and of size to energy on the measured open models. Accuracy alone cannot separate two models of equal accuracy when one is clearly more capable, so the exponent also rises with the model's lead $L$ over its proxies on the Artificial Analysis Intelligence Index, where $L_0$ is the lead expected at equal accuracy, fitted across the closed models. The slope of 1/10 was set by holding out the most accurate open models and estimating them from the rest. AA periodically recalibrates the Intelligence Index, so scores from earlier calibrations are first mapped onto the current one, using the models scored under both. A model with the same accuracy and capability as its proxies has an adjustment of 1. The adjustment applies to output tokens only: the same held-out test on input tokens showed that the adjustment is not needed there.
 
-For most closed models the adjustment is small: for 14 of the 32 GPU-served models estimated in this version it lies between 0.97 and 1.03. It exceeds 1.5 for seven models, all released from June 2026 onward, and reaches 3.8 for the model furthest beyond the pool. These are also the models with the lowest confidence scores, and they are labeled Low confidence (§5.2). As the pool adds larger open models, the adjustment shrinks for the closed models those open models bracket.
+For most closed models the adjustment is small. It is largest for recent models that lead every open model in the pool, which are also the models with the lowest confidence scores; those below 0.30 are labeled Low confidence (§5.2). As the pool adds larger open models, the adjustment shrinks for the closed models those open models bracket.
 
 ```{=typst}
 #pagebreak()
