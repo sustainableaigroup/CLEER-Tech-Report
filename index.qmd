@@ -9,7 +9,7 @@ report:
   subtitle: "An empirical framework for estimating the accelerator energy use of closed AI model inference."
   authors: "Nidhal Jegham, Chan Young Koh, Boris Gamazaychikov, and Sasha Luccioni"
   version: "CLEER-Text-1226"
-  date: "21 DECEMBER 2026 (DRAFT)"
+  date: "18 DECEMBER 2026"
   pdf-file: "CLEER-Text-1226.pdf"
   permalink: "https://reports.sustainableaigroup.com/CLEER-Tech-Report/1226/"
 

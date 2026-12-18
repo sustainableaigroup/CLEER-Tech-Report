@@ -13,7 +13,7 @@ Each version of this report describes one release of CLEER per-token accelerator
 
 | Report version | Published | CLEER factor release | Calculation version | Method changes | Status |
 |---|---|---|---|---|
-| CLEER-Text-1226 | 21 December 2026 | 1226 | CAIEC-1226 | Yes (B.2) | Latest |
+| CLEER-Text-1226 | 18 December 2026 | 1226 | CAIEC-1226 | Yes (B.2) | Latest |
 | CLEER-Text-0926 | 29 September 2026 | 0926 | CAIEC-0926 | Initial release | Superseded |
 : Report versions and the CLEER factor releases they describe. {#tbl-version-compatibility tbl-colwidths="[18,16,16,16,18,16]"}
 
