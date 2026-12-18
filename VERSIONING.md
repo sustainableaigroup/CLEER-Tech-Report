@@ -71,12 +71,10 @@ Each version records the CLEER factor release it describes (`cleer_factor_releas
 
 ## Release Order
 
-A factor release reaches licensees first and the public second. The two steps can be split, with the licensee package delivered before the CLEER Dashboard and this report go public:
+A factor release has two parts, which can go out together or be split:
 
-1. Licensee package: factor tables, the licensed factor diff, the implementation spec, the reference script and a release note. This report's release PDF, built from the `release/MMYY` branch, is sent with it, so licensees have the method and the guidance on earlier periods with their factors. Licensees treat the package as confidential until the public release.
+1. Licensee package: factor tables, the licensed factor diff, the implementation spec, the reference script and a release note. This report's PDF for the release is sent with it, so licensees have the method and the guidance on earlier periods with their factors. If the package goes out before the public release, licensees treat it as confidential until then.
 2. Public release: the CLEER Dashboard data, and this report merged, tagged and given its DOI.
-
-Nothing about a factor release appears in a public repository before the licensee package is delivered: this repository and the dashboard repository are public, so the report's `release/MMYY` branch is not pushed, and the dashboard pull request is not opened, until then.
 
 CAIEC and CAIWC releases follow their own timing. A factor release does not wait for them, and they do not wait for a factor release.
 
