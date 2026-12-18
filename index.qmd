@@ -402,7 +402,7 @@ The three open models measured in both rounds show what this changes on measured
 ## 4.5. Speculative Decoding {#speculative-decoding}
 
 ::: {.change #C1226-09 type="method" from="0926"}
-Speculative decoding runs now serve as additional proxy curves. They barely change output energy, lowering it by 2% on average across the 21 closed models compared when they were added. What they change is how fast a model can be matched: they reach the speeds of the fastest closed models, which plain decoding curves cannot, and now make up 87% of decode matches. When tested against energy measured with and without speculative decoding, leaving these curves out lowers the share of cases inside our 95% range from 79% to 61% (§7.4).
+Speculative decoding runs now serve as additional proxy curves. They change average output energy very little. What they change is how fast a model can be matched: they reach the speeds of the fastest closed models, which plain decoding curves cannot, and now make up 87% of decode matches. When tested against energy measured with and without speculative decoding, leaving these curves out lowers the share of cases inside our 95% range from 79% to 61% (§7.4).
 :::
 
 Speculative decoding (§2.3) lets one step of the full model produce between 1 and *k* + 1 tokens, where *k* is the number of tokens drafted per step. The average number of tokens produced per step, τ (the acceptance length), depends on the text being generated, and is typically between 2 and 3.5 in real traffic. Fast closed models often reach speeds at or beyond the edge of what plain decoding achieves on any proxy, and speculative decoding is how providers reach those speeds.
