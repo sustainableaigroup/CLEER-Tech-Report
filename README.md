@@ -4,6 +4,7 @@ The latest version is always at <https://reports.sustainableaigroup.com/CLEER-Te
 
 | Version | Published | Permanent URL | DOI |
 |---|---|---|---|
+| CLEER-Text-1226 | 18 December 2026 | <https://reports.sustainableaigroup.com/CLEER-Tech-Report/1226/> | To be assigned at release |
 | CLEER-Text-0926 | 29 September 2026 | <https://reports.sustainableaigroup.com/CLEER-Tech-Report/0926/> | [10.5281/zenodo.24439484](https://doi.org/10.5281/zenodo.24439484) |
 
 Please cite the specific version you used. The concept DOI [10.5281/zenodo.24439483](https://doi.org/10.5281/zenodo.24439483) always resolves to the latest version. Releases and PDFs are listed under [Releases](https://github.com/sustainableaigroup/CLEER-Tech-Report/releases). See [VERSIONING.md](VERSIONING.md) for the versioning and change-record policy.
