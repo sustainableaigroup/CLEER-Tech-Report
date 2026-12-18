@@ -242,9 +242,9 @@ h3 {
   border-top: 5px solid var(--saig-teal);
 }
 
-.kpi:nth-child(2) { border-top-color: var(--saig-orange); background: #fbf2ea; }
-.kpi:nth-child(3) { border-top-color: var(--saig-aqua); background: #eff8f8; }
-.kpi .value { font-family: "Inter", sans-serif; font-size: 1.75rem; font-weight: 600; color: var(--saig-ocean); line-height: 1.05; }
+.kpi:nth-child(1) { border-top-color: var(--saig-orange); background: #f2e6d6; }
+.kpi:nth-child(2), .kpi:nth-child(3) { border-top-color: var(--saig-teal, #2B6572); background: #e4eaeb; }
+.kpi .value { font-family: "Inter", sans-serif; font-size: 2.4rem; font-weight: 700; color: var(--saig-ocean); line-height: 1.05; }
 .kpi .label { font-family: "DM Mono", monospace; font-size: .72rem; color: var(--saig-muted); text-transform: uppercase; letter-spacing: .06em; margin-top: .55rem; }
 
 /* Reusable executive finding component: use a callout-important titled "Key finding". */
@@ -542,3 +542,52 @@ main.content hr { border-color: var(--saig-mist); margin: 3rem 0; }
   font: 500 .75rem "DM Mono", monospace;
 }
 
+
+/* "Updated in <version>" change notes */
+.saig-change {
+  margin: 1rem 0 1.4rem;
+  border: 1px solid #E3C9B5;
+  background: #FBF6F0;
+  border-radius: 10px;
+  padding: .6rem .9rem;
+}
+.saig-change summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.saig-change summary::-webkit-details-marker { display: none; }
+.saig-change-pill {
+  background: #B8663B;
+  color: #fff;
+  border-radius: 999px;
+  padding: .15rem .65rem;
+}
+.saig-change-type {
+  color: #2B6572;
+  border: 1px solid #2B6572;
+  border-radius: 999px;
+  padding: .1rem .6rem;
+  background: #fff;
+}
+.saig-change summary::after { content: "Show"; margin-left: auto; color: #5D7076; font-weight: 500; text-transform: none; letter-spacing: 0; }
+.saig-change details[open] summary::after { content: "Hide"; }
+.saig-change-body { margin-top: .6rem; font-size: .95rem; }
+.saig-change-body > p:last-of-type { margin-bottom: .4rem; }
+.saig-change-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  font-family: "DM Sans", sans-serif;
+  font-size: .78rem;
+}
+.saig-change-foot a { text-decoration: none !important; }
+@media print { .saig-change details { display: block; } }

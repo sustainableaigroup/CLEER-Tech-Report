@@ -15,10 +15,10 @@ authors:
     given-names: Sasha
     affiliation: Sustainable AI Group
 doi: 10.5281/zenodo.24439484
-version: CLEER-Text-0926
-date-released: 2026-09-29
+version: CLEER-Text-1226
+date-released: 2026-12-18
 license: CC-BY-4.0
-url: "https://reports.sustainableaigroup.com/CLEER-Tech-Report/0926/"
+url: "https://reports.sustainableaigroup.com/CLEER-Tech-Report/1226/"
 repository-code: "https://github.com/sustainableaigroup/CLEER-Tech-Report"
 preferred-citation:
   type: report
@@ -35,7 +35,7 @@ preferred-citation:
   institution:
     name: Sustainable AI Group
   year: 2026
-  month: 9
-  version: CLEER-Text-0926
+  month: 12
+  version: CLEER-Text-1226
   doi: 10.5281/zenodo.24439484
-  url: "https://reports.sustainableaigroup.com/CLEER-Tech-Report/0926/"
+  url: "https://reports.sustainableaigroup.com/CLEER-Tech-Report/1226/"

@@ -64,6 +64,8 @@
   radius: 4pt,
   clip: true,
 )[
-  #set text(font: "DM Sans", size: 8.8pt)
+  #set text(font: "DM Sans", size: 8.8pt, hyphenate: false)
+  #set par(justify: false)
   #it
 ]
+#set table.cell(breakable: false)
