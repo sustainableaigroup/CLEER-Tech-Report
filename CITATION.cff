@@ -14,7 +14,7 @@ authors:
   - family-names: Luccioni
     given-names: Sasha
     affiliation: Sustainable AI Group
-doi: 10.5281/zenodo.24439484
+doi: 10.5281/zenodo.25395333
 version: CLEER-Text-1226
 date-released: 2026-12-18
 license: CC-BY-4.0
@@ -37,5 +37,5 @@ preferred-citation:
   year: 2026
   month: 12
   version: CLEER-Text-1226
-  doi: 10.5281/zenodo.24439484
+  doi: 10.5281/zenodo.25395333
   url: "https://reports.sustainableaigroup.com/CLEER-Tech-Report/1226/"
